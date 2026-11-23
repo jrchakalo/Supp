@@ -83,6 +83,30 @@ test('rejects malformed templates', () => {
   assert.equal(report.isValidTemplate(null), false);
 });
 
+test('diversifies the repeated "Os alunos" opening', () => {
+  const text = report.composeClassReport({
+    template: {
+      prefix: 'Projeto 5 ; Aula 3 -',
+      learning: 'Os alunos entenderam o porquê do projeto.',
+      activity: 'Os alunos montaram a primeira cena no Scratch.',
+    },
+    present: ['Ana'],
+    goodPerformance: false,
+  });
+  assert.ok(text.includes('Em sala, montaram a primeira cena no Scratch.'));
+  assert.ok(!/Os alunos.*Os alunos/.test(text));
+});
+
+test('adds the missing final period without doubling it', () => {
+  const text = report.composeClassReport({
+    template: { prefix: 'Unit 1 ; Lesson 2:', learning: 'Os alunos localizaram as partes', activity: 'Em sala, montaram o relatório.' },
+    present: ['Ana'],
+    goodPerformance: false,
+  });
+  assert.ok(text.includes('partes. Em sala'));
+  assert.ok(!text.includes('..'));
+});
+
 test('reads the stored report and ignores malformed notes', () => {
   const stored = report.readStoredClassReport(
     JSON.stringify({

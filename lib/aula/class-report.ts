@@ -180,16 +180,36 @@ export function isValidTemplate(value: unknown): value is ClassReportTemplate {
   );
 }
 
+/** Ends a sentence with a period (prefixos como "Projeto 5 ; Aula 3 -" ficam intactos). */
+function sentence(value: string): string {
+  const text = clean(value);
+  if (!text) return '';
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+/**
+ * Evita a repetição "Os alunos… Os alunos…": quando a atividade também abre com
+ * "Os alunos", ela passa a abrir com "Em sala,". A frase de aprendizagem é a que
+ * fica com o sujeito; a atividade descreve a evidência produzida.
+ */
+function diversify(learning: string, activity: string): string {
+  const startsWithStudents = /^os alunos\b/i.test(learning);
+  if (!startsWithStudents) return activity;
+  return activity.replace(/^os alunos\b/i, 'Em sala,');
+}
+
 export function composeClassReport({
   template,
   present,
   goodPerformance,
 }: ClassReportInput): string {
   const names = normalizeAttendance(present);
-  const parts = [template.prefix, template.learning, template.activity];
-  if (goodPerformance && template.praise) parts.push(template.praise);
+  const learning = sentence(template.learning);
+  const activity = sentence(diversify(learning, template.activity));
+  const parts = [clean(template.prefix), learning, activity];
+  if (goodPerformance && template.praise) parts.push(sentence(template.praise));
   if (names.length === 0) parts.push('Nenhum aluno compareceu.');
-  return parts.map(clean).filter(Boolean).join(' ');
+  return parts.filter(Boolean).join(' ');
 }
 
 /** Reads the JSON stored in `pp_occurrences.notes` without leaking audit data. */
