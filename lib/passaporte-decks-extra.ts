@@ -182,6 +182,18 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
       { id: 'ibw3-06', tier: 3, text: "A magazine page needs…", options: ["Headline, image, caption and text","Only a title","Only a table","Only pictures"], correctIndex: 0, explanation: "The parts work together.", textPt: "Uma página de revista precisa de…", optionsPt: ["Manchete, imagem, legenda e texto","Só um título","Só uma tabela","Só imagens"] },
     ],
   },
+  'ib-m1-a4': {
+    id: 'ib-m1-a4',
+    title: "Operational Systems IV — The Internet",
+    questions: [
+      { id: 'ibm1a4-01', tier: 1, text: "The address bar is for…", options: ["Typing the exact address of a site","Searching anything","Saving a file","Printing"], correctIndex: 0, explanation: "It takes you to one site.", textPt: "A barra de endereço serve para…", optionsPt: ["Digitar o endereço exato de um site","Buscar qualquer coisa","Salvar um arquivo","Imprimir"] },
+      { id: 'ibm1a4-02', tier: 1, text: "A search box returns…", options: ["Many sites","One site","A file","A printer"], correctIndex: 0, explanation: "A search lists several results.", textPt: "O campo de busca devolve…", optionsPt: ["Vários sites","Um site","Um arquivo","Uma impressora"] },
+      { id: 'ibm1a4-03', tier: 2, text: "Ctrl + Shift + T does…", options: ["Reopens the last closed tab","Closes the tab","Prints","Saves"], correctIndex: 0, explanation: "It brings back the closed tab.", textPt: "Ctrl + Shift + T faz…", optionsPt: ["Reabre a última aba fechada","Fecha a aba","Imprime","Salva"] },
+      { id: 'ibm1a4-04', tier: 2, text: "The ending .gov usually means…", options: ["Government","A game","A shop","A printer"], correctIndex: 0, explanation: "It is a government site.", textPt: "O final .gov geralmente indica…", optionsPt: ["Governo","Um jogo","Uma loja","Uma impressora"] },
+      { id: 'ibm1a4-05', tier: 3, text: "A sign of a scam is…", options: ["Asking for your password","A correct address","A small file","A short page"], correctIndex: 0, explanation: "No real site asks for your password.", textPt: "Um sinal de golpe é…", optionsPt: ["Pedir a sua senha","Um endereço correto","Um arquivo pequeno","Uma página curta"] },
+      { id: 'ibm1a4-06', tier: 3, text: "To save an image you use…", options: ["Right click → Save image as","Ctrl + W","F5","Ctrl + T"], correctIndex: 0, explanation: "The context menu saves the file.", textPt: "Para salvar uma imagem você usa…", optionsPt: ["Botão direito → Salvar imagem como","Ctrl + W","F5","Ctrl + T"] },
+    ],
+  },
   'ib-ppt-1': {
     id: 'ib-ppt-1',
     title: "PowerPoint I — Accessing PowerPoint",
