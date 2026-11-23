@@ -5,6 +5,7 @@ const calendar = require('../../.test-build/agenda/calendar.js');
 const dashboard = require('../../.test-build/agenda/dashboard.js');
 const holidays = require('../../.test-build/agenda/holidays.js');
 const removed = require('../../.test-build/agenda/removed.js');
+const visibility = require('../../.test-build/agenda/visibility.js');
 
 const FRIDAY_OFF = {
   weekday: 5,
@@ -133,6 +134,16 @@ test('removed marker hides the occurrence and preserves its notes', () => {
   assert.equal(parsed.classReport.text, 'relatório salvo');
   assert.equal(parsed.removed.reason, 'prévia');
   assert.equal(typeof parsed.removed.at, 'string');
+});
+
+test('stale classless occurrences are hidden only after their day', () => {
+  const today = '2026-11-16';
+
+  assert.equal(visibility.isStaleClasslessOccurrence(null, today, today), false);
+  assert.equal(visibility.isStaleClasslessOccurrence(null, '2026-11-15', today), true);
+  assert.equal(visibility.isStaleClasslessOccurrence('c1', '2026-11-15', today), false);
+  assert.equal(visibility.isStaleClasslessOccurrence('c1', today, today), false);
+  assert.equal(visibility.isStaleClasslessOccurrence(undefined, '2026-11-17', today), false);
 });
 
 test('class parity follows the 14-day class reports (week of 16/11)', () => {

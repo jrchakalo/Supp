@@ -89,25 +89,37 @@ export async function POST(request: NextRequest) {
       const startAt = `${day}T${startTime}:00-03:00`;
       const endAt = `${day}T${endTime}:00-03:00`;
 
-      /* NULL class_id does not conflict in Postgres, so find the existing
-         classless occurrence for this content/day before inserting another. */
+      /* NULL class_id never conflicts in Postgres, so one classless occurrence per
+         day is reused: switching lessons recycles the same row instead of leaving
+         ghost planned lessons behind on the agenda. */
       const existing = await adminSelect<OccurrenceRow[]>(
-        `pp_occurrences?select=id,status,content_id&content_id=eq.${encodeURIComponent(content.id)}&class_id=is.null&date=eq.${day}&order=created_at.desc&limit=1`
+        `pp_occurrences?select=id,status,content_id&class_id=is.null&date=eq.${day}&order=created_at.desc&limit=1`
       );
-      if (existing[0]) {
-        if (existing[0].status === 'given' || existing[0].status === 'no_students') {
+      const current = existing[0];
+      if (current) {
+        const readOnly = current.status === 'given' || current.status === 'no_students';
+        if (readOnly && current.content_id === content.id) {
           return NextResponse.json(
             { error: 'Esta aula já foi dada e está somente leitura.' },
             { status: 409 }
           );
         }
-        await adminPatch('pp_occurrences', `id=eq.${existing[0].id}`, {
-          start_at: startAt,
-          end_at: endAt,
-          content_version: content.version ?? 1,
-          updated_at: new Date().toISOString(),
-        });
-        return NextResponse.json({ occurrenceId: existing[0].id });
+        /* Only an editable row is recycled. A given lesson of another content stays
+           untouched and the new lesson gets its own row for the same day. */
+        if (current.status === 'planned' || current.status === 'unplanned') {
+          /* Clear the frozen snapshot: it belongs to the previous content and
+             would make the opened lesson run the wrong material. */
+          await adminPatch('pp_occurrences', `id=eq.${current.id}`, {
+            content_id: content.id,
+            content_version: content.version ?? 1,
+            start_at: startAt,
+            end_at: endAt,
+            snapshot: null,
+            snapshot_hash: null,
+            updated_at: new Date().toISOString(),
+          });
+          return NextResponse.json({ occurrenceId: current.id });
+        }
       }
 
       await adminUpsert(
@@ -121,6 +133,8 @@ export async function POST(request: NextRequest) {
             end_at: endAt,
             status: 'planned',
             content_version: content.version ?? 1,
+            snapshot: null,
+            snapshot_hash: null,
           },
         ],
         'class_id,date,start_at',
