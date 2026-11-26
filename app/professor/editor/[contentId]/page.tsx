@@ -46,6 +46,7 @@ const SLIDE_KINDS: Array<{ value: Slide['kind']; label: string }> = [
   { value: 'code', label: 'Código' },
   { value: 'table', label: 'Tabela' },
   { value: 'flash', label: 'Imagem flash' },
+  { value: 'image', label: 'Imagem' },
   { value: 'big', label: 'Frase grande' },
   { value: 'quiz', label: 'Quiz (lista)' },
   { value: 'question', label: 'Pergunta' },
@@ -80,6 +81,8 @@ function defaultSlide(kind: Slide['kind'], title = 'Novo slide'): Slide {
       };
     case 'flash':
       return { kind, title, seconds: 3 };
+    case 'image':
+      return { kind, title, imageUrl: 'https://' };
     case 'big':
       return { kind, title, lines: ['Linha 1', 'Linha 2'] };
     case 'quiz':
@@ -287,6 +290,23 @@ function SlideFields({
             label="Segundos"
             value={String(slide.seconds ?? 3)}
             onChange={(value) => update({ seconds: Number(value) || 3 })}
+          />
+        </div>
+      );
+    case 'image':
+      return (
+        <div className="grid gap-3">
+          <Field
+            label="URL da imagem"
+            value={slide.imageUrl ?? ''}
+            onChange={(value) => update({ imageUrl: value })}
+            placeholder="https://…"
+          />
+          <Field
+            label="Legenda (opcional)"
+            value={slide.caption ?? ''}
+            onChange={(value) => update({ caption: value })}
+            placeholder="Opcional"
           />
         </div>
       );

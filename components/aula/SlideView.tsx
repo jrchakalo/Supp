@@ -560,6 +560,27 @@ function SlideBody({
         </div>
       );
 
+    case 'image':
+      return (
+        <div className="flex h-full min-h-0 flex-col items-center justify-center gap-[0.8cqw] overflow-hidden text-center">
+          {slide.title ? (
+            <h1 className="text-[4.2cqw] font-black leading-none text-balance break-words text-[var(--ink)]">
+              {slide.title}
+            </h1>
+          ) : null}
+          {slide.subtitle ? <p className={SUBTITLE_CLS}>{slide.subtitle}</p> : null}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={slide.imageUrl}
+            alt={slide.caption ?? slide.title ?? 'Imagem da aula'}
+            className="min-h-0 w-full flex-1 rounded-[1.2cqw] border-2 border-[var(--line)] object-contain"
+          />
+          {slide.caption ? (
+            <p className="text-[1.6cqw] font-semibold italic text-[var(--muted)]">{slide.caption}</p>
+          ) : null}
+        </div>
+      );
+
     case 'question':
       return (
         <div className="flex h-full min-h-0 flex-col">

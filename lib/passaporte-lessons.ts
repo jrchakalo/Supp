@@ -64,6 +64,15 @@ export type Slide =
       teacherNote?: string;
     }
   | { kind: 'big'; title: string; subtitle?: string; lines: string[]; teacherNote?: string }
+  | {
+      kind: 'image';
+      title?: string;
+      subtitle?: string;
+      /** URL pública da imagem (o telão carrega direto, sem upload). */
+      imageUrl: string;
+      caption?: string;
+      teacherNote?: string;
+    }
   | { kind: 'quiz'; title: string; subtitle?: string; bullets: string[]; teacherNote?: string }
   | {
       kind: 'question';
