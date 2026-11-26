@@ -81,6 +81,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    /* As aulas planejadas desta turma precisam receber a edição agora: o
+       snapshot vence o override de turma na resolução, então atualizamos o
+       snapshot das planejadas (as dadas continuam congeladas). */
+    await adminPatch(
+      'pp_occurrences',
+      `content_id=eq.${encodeURIComponent(contentId)}&class_id=eq.${encodeURIComponent(classId)}&status=in.(planned,scheduled)`,
+      { snapshot: checked.segments, snapshot_hash: null }
+    );
+
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: 'internal' }, { status: 500 });

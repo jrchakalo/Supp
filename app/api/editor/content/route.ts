@@ -178,6 +178,15 @@ export async function POST(request: NextRequest) {
       'content_id,version'
     );
 
+    /* Aulas PLANEJADAS ainda não aconteceram: o snapshot precisa acompanhar a
+       versão nova, senão o snapshot antigo vence o conteúdo na resolução e a
+       edição não chega na turma. Aulas dadas (given/no_students) ficam intactas. */
+    await adminPatch(
+      'pp_occurrences',
+      `content_id=eq.${encodeURIComponent(contentId)}&status=in.(planned,scheduled)`,
+      { snapshot: segments, snapshot_hash: null, content_version: nextVersion }
+    );
+
     return NextResponse.json({ version: nextVersion });
   } catch {
     return NextResponse.json({ error: 'internal' }, { status: 500 });

@@ -4405,7 +4405,7 @@ export default function AulaPage() {
                 {totalItems}
               </span>
 
-              {beat?.segmentId === 'quiz' ? (
+              {beat?.segmentId === 'quiz' || segment?.slides.some((slide) => slide.kind === 'quiz') ? (
                 <button
                   type="button"
                   onClick={openQuizModal}
@@ -4416,7 +4416,7 @@ export default function AulaPage() {
                 </button>
               ) : null}
 
-              {mode === 'lesson' && segment?.classReport ? (
+              {mode === 'lesson' && reportTemplate ? (
                 <button
                   type="button"
                   onClick={() => setClassReportOpen(true)}
