@@ -18,6 +18,8 @@ export type StoredClassReport = {
   presentStudentIds?: string[];
   students?: StudentAttendance[];
   goodPerformance: boolean;
+  /** "com" ou "sem" livro didático na aula (campo da plataforma). */
+  material?: 'com' | 'sem';
   at: string;
 };
 
@@ -225,6 +227,11 @@ export function readStoredClassReport(notes: unknown): StoredClassReport | null 
       presentStudentIds: normalizeStudentIds(report.presentStudentIds),
       students: normalizeStudents((report as { students?: unknown }).students),
       goodPerformance: report.goodPerformance === true,
+      material:
+        (report as { material?: unknown }).material === 'sem' ||
+        (report as { material?: unknown }).material === 'com'
+          ? ((report as { material?: 'com' | 'sem' }).material ?? undefined)
+          : undefined,
       at: typeof report.at === 'string' ? report.at : '',
     };
   } catch {

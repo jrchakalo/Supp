@@ -137,7 +137,14 @@ export function mapClass(classroom: PassaporteClass): ClassRow {
 
 export function reportStatus(classInfo: string | null | undefined): 'given' | 'no_students' {
   const text = stripAccents(classInfo ?? '').toLowerCase();
-  return /nao compareceram|alunos ausentes|sem alunos/.test(text) ? 'no_students' : 'given';
+  /* O texto da Passaporte varia: "Nenhum aluno compareceu", "alunos ausentes",
+     "sem alunos", "ninguém compareceu". Sem cobrir essas formas a aula sem aluno
+     entrava como dada (verde) em vez de sem alunos (amarelo). */
+  return /nenhum aluno compareceu|nenhum compareceu|ninguem compareceu|nao compareceu nenhum|alunos ausentes|estavam ausentes|sem alunos|nenhum(a)? (aluno|aluna)|0 alunos/.test(
+    text
+  )
+    ? 'no_students'
+    : 'given';
 }
 
 export function mapReport(report: PassaporteReport): ReportRow {

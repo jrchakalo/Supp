@@ -35,6 +35,7 @@ type SavedReport = {
   presentStudentIds?: string[];
   students?: StudentAttendance[];
   goodPerformance?: boolean;
+  material?: 'com' | 'sem';
 };
 
 function readFallback(classCode: string): string[] {
@@ -80,6 +81,9 @@ export default function ClassReportDialog({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState('');
+  const [draftText, setDraftText] = useState('');
+  const [textEdited, setTextEdited] = useState(false);
+  const [material, setMaterial] = useState<'com' | 'sem'>('com');
   const [copied, setCopied] = useState(false);
   const [retry, setRetry] = useState(0);
 
@@ -95,6 +99,9 @@ export default function ClassReportDialog({
     setPublished(false);
     setError('');
     setResult(savedText ?? '');
+    setDraftText(savedText ?? '');
+    setTextEdited(Boolean(savedText));
+    setMaterial('com');
     setCopied(false);
 
     let cancelled = false;
@@ -114,6 +121,11 @@ export default function ClassReportDialog({
           ? (reportResponse.value.payload?.report as SavedReport | null)
           : null;
       if (saved?.text) setResult(saved.text);
+      if (saved?.text) {
+        setDraftText(saved.text);
+        setTextEdited(true);
+      }
+      if (saved?.material === 'sem' || saved?.material === 'com') setMaterial(saved.material);
       if (saved?.goodPerformance === true) setGood(true);
 
       if (rosterResponse.status === 'fulfilled' && rosterResponse.value.ok) {
@@ -275,7 +287,7 @@ export default function ClassReportDialog({
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(result || preview);
+      await navigator.clipboard.writeText(textEdited ? draftText : result || preview);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -311,6 +323,8 @@ export default function ClassReportDialog({
           presentStudentIds: students.filter((student) => student.present).map((student) => student.id),
           students: rosterState === 'ready' ? students : [],
           goodPerformance: good,
+          material,
+          ...(textEdited ? { text: draftText } : {}),
         }),
       });
       const payload = (await response.json().catch(() => null)) as
@@ -717,12 +731,55 @@ export default function ClassReportDialog({
               </span>
             </div>
 
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--muted)]">
+                Livro didático
+              </span>
+              {(['com', 'sem'] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setMaterial(value)}
+                  className={
+                    material === value
+                      ? 'rounded-lg border-2 border-[var(--accent)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--ink)]'
+                      : 'rounded-lg border border-[var(--line-soft)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--muted)]'
+                  }
+                >
+                  {value === 'com' ? 'Com livro' : 'Sem livro'}
+                </button>
+              ))}
+            </div>
+
             <div className="mt-4 rounded-2xl border-2 border-[var(--line-soft)] bg-[var(--surface-2)] p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--accent)]">
-                Texto do relatório
-              </p>
-              <p className="mt-2 whitespace-pre-wrap text-sm font-semibold leading-relaxed text-[var(--ink)]">
-                {result || preview}
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--accent)]">
+                  Texto do relatório
+                </p>
+                {textEdited ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTextEdited(false);
+                      setDraftText('');
+                    }}
+                    className="text-[10px] font-black uppercase tracking-wide text-[var(--muted)] underline"
+                  >
+                    Voltar ao texto sugerido
+                  </button>
+                ) : null}
+              </div>
+              <textarea
+                value={textEdited ? draftText : preview}
+                onChange={(event) => {
+                  setDraftText(event.target.value);
+                  setTextEdited(true);
+                }}
+                rows={5}
+                className="mt-2 w-full rounded-xl border-2 border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold leading-relaxed text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+              />
+              <p className="mt-1 text-[10px] font-semibold text-[var(--muted)]">
+                Pode editar antes de salvar. O texto salvo é o que vai para a plataforma.
               </p>
             </div>
 

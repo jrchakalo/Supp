@@ -77,6 +77,10 @@ export async function POST(request: NextRequest) {
     presentStudentIds?: unknown;
     students?: unknown;
     goodPerformance?: unknown;
+    /** Texto editado pelo professor (opcional; substitui o composto). */
+    text?: unknown;
+    /** "com" ou "sem" livro didático nesta aula. */
+    material?: unknown;
   } | null;
 
   const occurrenceId = typeof body?.occurrenceId === 'string' ? body.occurrenceId.trim() : '';
@@ -108,13 +112,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Aula cancelada: não gera relatório.' }, { status: 409 });
     }
 
-    const text = composeClassReport({ template, present, goodPerformance });
+    const composed = composeClassReport({ template, present, goodPerformance });
+    /* O professor pode ajustar o texto antes de salvar (ex.: citar o que a turma
+       fez de diferente). O texto editado tem prioridade sobre o composto. */
+    const edited = typeof body?.text === 'string' ? body.text.trim().slice(0, 2000) : '';
+    const text = edited.length >= 10 ? edited : composed;
+    const material = body?.material === 'sem' ? 'sem' : 'com';
     const classReport = {
       text,
       present,
       presentStudentIds,
       students,
       goodPerformance,
+      material,
       at: new Date().toISOString(),
     };
     const status = present.length === 0 ? 'no_students' : 'given';
