@@ -38,6 +38,18 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
       { id: 'p5c1a3-06', tier: 3, text: "Por que o nosso jogo existe?", options: ["Para mostrar que a água é importante","Para ganhar dinheiro","Para assustar as pessoas","Para nada"], correctIndex: 0, explanation: "O porquê do jogo é a causa da água." },
     ],
   },
+  'm5c1-p5-a4': {
+    id: 'm5c1-p5-a4',
+    title: "P5 · Aula 4 — Um quiz justo: perguntas claras e a tela inicial (Scratch)",
+    questions: [
+      { id: 'p5c1a4-01', tier: 1, text: "Um quiz justo dá a mesma chance para…", options: ["Só quem sabe mais","Todos","Só o professor","Ninguém"], correctIndex: 1, explanation: "Justo é todo mundo poder jogar e aprender." },
+      { id: 'p5c1a4-02', tier: 1, text: "Antes de responder, o jogador pode ler…", options: ["A resposta","Uma pista","O gabarito","Nada"], correctIndex: 1, explanation: "A pista ajuda sem entregar a resposta." },
+      { id: 'p5c1a4-03', tier: 2, text: "Quantas opções de resposta é bom ter?", options: ["Uma","Duas","Três","Dez"], correctIndex: 2, explanation: "Três opções deixam a escolha clara." },
+      { id: 'p5c1a4-04', tier: 2, text: "O botão START serve para…", options: ["Fechar o jogo","Apagar o cenário","Começar o jogo","Mudar a cor"], correctIndex: 2, explanation: "O START avisa o cenário que o jogo começou." },
+      { id: 'p5c1a4-05', tier: 3, text: "No Scratch, o botão avisa o cenário com o bloco…", options: ["diga","mover","transmita","girar"], correctIndex: 2, explanation: "O bloco transmita envia a mensagem." },
+      { id: 'p5c1a4-06', tier: 3, text: "Uma palavra difícil no quiz…", options: ["Deixa o quiz melhor","É obrigatória","Atrapalha quem joga","Não faz diferença"], correctIndex: 2, explanation: "O quiz é para aprender, não para confundir." },
+    ],
+  },
   'm3c2-p3-a1': {
     id: 'm3c2-p3-a1',
     title: "P3 · Aula 1 — Prototipar: o primeiro protótipo (App Inventor)",
