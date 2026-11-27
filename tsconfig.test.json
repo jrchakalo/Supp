@@ -24,6 +24,7 @@
     "lib/passaporte-decks.ts",
     "lib/content/**/*.ts",
     "lib/aula/class-report.ts",
-    "lib/passaporte/map.ts"
+    "lib/passaporte/map.ts",
+    "lib/passaporte/pse.ts"
   ]
 }

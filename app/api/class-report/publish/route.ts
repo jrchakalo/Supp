@@ -3,6 +3,7 @@ import { adminSelect } from '@/lib/supabase/admin';
 import { isProfessorRequest } from '@/lib/auth/session';
 import { normalizeStudents } from '@/lib/aula/class-report';
 import { isRemovedOccurrence } from '@/lib/agenda/removed';
+import { pseUnitNumber } from '@/lib/passaporte/pse';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -216,9 +217,6 @@ export async function POST(request: NextRequest) {
           ) ?? []
       )
     );
-    const reportedUnits = new Set(
-      prior.flatMap((report) => report.unitBooks?.map((row) => row.book_unit_id) ?? [])
-    );
     const reportedPairs = new Set(
       prior.flatMap(
         (report) =>
@@ -228,8 +226,8 @@ export async function POST(request: NextRequest) {
       )
     );
 
-    /* PSE and English cannot repeat a lesson in the platform. Always pick the
-       next unreported unit/lesson, independent of the content's lesson number. */
+    /* PSE Teens and English cannot repeat a lesson in the platform. Always pick
+       the next unreported unit/lesson, independent of the content's lesson. */
     if (classroom.discipline === 'pse-teens') {
       const next = book.bookUnits
         ?.flatMap((row, index) => {
@@ -261,13 +259,17 @@ export async function POST(request: NextRequest) {
         classInfo = `Unit ${unitNumber} ; Lesson ${next.lesson + 1}: ${cleaned}`;
       }
     } else if (classroom.discipline === 'pse') {
-      const next = book.bookUnits?.find((row) => !reportedUnits.has(row.id));
-      const nextUnit = next ?? unit;
-      const unitNumber =
-        (nextUnit.index ?? book.bookUnits?.indexOf(nextUnit) ?? contentUnitNumber - 1) + 1;
-      unit = nextUnit;
+      /* PSE roda em 2 aulas (A1 → A2 → A1) e no_students repete a mesma.
+         O unit da plataforma segue o conteúdo da ocorrência; antes ele pulava
+         um sempre que o relatório era salvo e a turma aparecia em "Aula 4/5"
+         sem nunca ter dado essas aulas. */
+      const unitNumber = pseUnitNumber(contentLesson, book.bookUnits?.length ?? 1);
+      unit = book.bookUnits?.[unitNumber - 1] ?? unit;
       unitLesson = 0;
-      const cleaned = text.replace(/^PSE(?:\s+Coding)?\s*;\s*Aula\s*\d+\s*-\s*/i, '');
+      const cleaned = text.replace(
+        /^PSE(?:\s+Coding)?\s*;\s*Aula\s*\d+\s*[:\-–—]\s*/i,
+        ''
+      );
       classInfo = `PSE Aula ${unitNumber} - ${cleaned}`;
     }
 
