@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Explorer do Roblox Studio: Part com Script e TextLabel com LocalScript">
+  <rect width="1280" height="720" fill="#eef2f7"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#c3cfdf" stroke-width="3"/>
+  <path d="M36 56a20 20 0 0 1 20-20h1168a20 20 0 0 1 20 20v44H36z" fill="#1f2937"/>
+  <text x="64" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Roblox Studio</text>
+  <text x="300" y="82" font-family="Arial, sans-serif" font-size="18" fill="#cbd5e1">Explorer</text>
+
+  <rect x="56" y="120" width="500" height="520" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="76" y="152" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2937">Explorer</text>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#1f2937">
+    <text x="76" y="192">Workspace</text>
+    <text x="104" y="226">Baseplate</text>
+    <text x="104" y="260">Item (Part)</text>
+    <rect x="124" y="272" width="300" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="142" y="295" fill="#1d4ed8" font-weight="700">Script</text>
+
+    <text x="76" y="348">StarterGui</text>
+    <text x="104" y="382">ScreenGui</text>
+    <text x="124" y="416">Balao (TextLabel)</text>
+    <rect x="144" y="428" width="300" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="162" y="451" fill="#15803d" font-weight="700">LocalScript</text>
+
+    <text x="76" y="504">ServerScriptService</text>
+    <text x="104" y="538">Script</text>
+  </g>
+
+  <rect x="580" y="120" width="624" height="520" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="152" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f2937">O que cada coisa é</text>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#334155">
+    <text x="600" y="196">Workspace</text>
+    <text x="800" y="196" fill="#64748b">o mundo do jogo</text>
+    <text x="600" y="236">Part</text>
+    <text x="800" y="236" fill="#64748b">uma peça (tijolo)</text>
+    <text x="600" y="276">Script</text>
+    <text x="800" y="276" fill="#64748b">roda no servidor</text>
+    <text x="600" y="316">LocalScript</text>
+    <text x="800" y="316" fill="#64748b">roda no jogador (GUI)</text>
+    <text x="600" y="356">TextLabel</text>
+    <text x="800" y="356" fill="#64748b">o balão de fala</text>
+  </g>
+  <rect x="600" y="396" width="580" height="120" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="620" y="430" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2937">Regra de ouro</text>
+  <text x="620" y="462" font-family="Arial, sans-serif" font-size="18" fill="#334155">Script de peça mora DENTRO da Part.</text>
+  <text x="620" y="492" font-family="Arial, sans-serif" font-size="18" fill="#334155">Script de GUI mora DENTRO do TextLabel.</text>
+
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <circle cx="556" cy="152" r="18" fill="#e4572e"/>
+    <text x="549" y="160" fill="#ffffff">1</text>
+    <circle cx="556" cy="276" r="18" fill="#e4572e"/>
+    <text x="549" y="284" fill="#ffffff">2</text>
+    <circle cx="466" cy="288" r="18" fill="#e4572e"/>
+    <text x="459" y="296" fill="#ffffff">3</text>
+    <circle cx="556" cy="432" r="18" fill="#e4572e"/>
+    <text x="549" y="440" fill="#ffffff">4</text>
+    <circle cx="486" cy="444" r="18" fill="#e4572e"/>
+    <text x="479" y="452" fill="#ffffff">5</text>
+  </g>
+  <text x="640" y="680" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    1 Explorer · 2 Part · 3 Script · 4 TextLabel · 5 LocalScript
+  </text>
+</svg>

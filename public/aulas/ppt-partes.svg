@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="As três partes do PowerPoint: lista de slides, slide e notas">
+  <rect width="1280" height="720" fill="#f2eef9"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#cfc3e6" stroke-width="3"/>
+  <path d="M36 56a20 20 0 0 1 20-20h1168a20 20 0 0 1 20 20v44H36z" fill="#7b2d8e"/>
+  <text x="64" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">About_Me - PowerPoint</text>
+  <rect x="36" y="100" width="1208" height="48" fill="#f7f3fb"/>
+  <text x="62" y="132" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#7b2d8e">Página Inicial</text>
+  <text x="210" y="132" font-family="Arial, sans-serif" font-size="20" fill="#5b4b6b">Inserir</text>
+  <text x="300" y="132" font-family="Arial, sans-serif" font-size="20" fill="#5b4b6b">Design</text>
+  <text x="395" y="132" font-family="Arial, sans-serif" font-size="20" fill="#5b4b6b">Transições</text>
+  <text x="510" y="132" font-family="Arial, sans-serif" font-size="20" fill="#5b4b6b">Apresentação de Slides</text>
+
+  <rect x="56" y="166" width="196" height="470" rx="10" fill="#faf8fd" stroke="#d9cfe9" stroke-width="2"/>
+  <text x="76" y="198" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#5b4b6b">Slides</text>
+  <g>
+    <rect x="76" y="216" width="156" height="88" rx="6" fill="#ffffff" stroke="#7b2d8e" stroke-width="3"/>
+    <text x="86" y="232" font-family="Arial, sans-serif" font-size="13" fill="#7b2d8e">1</text>
+    <rect x="92" y="246" width="70" height="9" rx="4" fill="#c9b8dd"/>
+    <rect x="92" y="264" width="110" height="7" rx="3" fill="#e5dcf0"/>
+    <rect x="92" y="278" width="96" height="7" rx="3" fill="#e5dcf0"/>
+
+    <rect x="76" y="316" width="156" height="88" rx="6" fill="#ffffff" stroke="#d9cfe9" stroke-width="2"/>
+    <text x="86" y="332" font-family="Arial, sans-serif" font-size="13" fill="#5b4b6b">2</text>
+    <rect x="92" y="346" width="80" height="9" rx="4" fill="#e5dcf0"/>
+    <rect x="92" y="366" width="40" height="30" rx="4" fill="#efe8f6"/>
+
+    <rect x="76" y="416" width="156" height="88" rx="6" fill="#ffffff" stroke="#d9cfe9" stroke-width="2"/>
+    <text x="86" y="432" font-family="Arial, sans-serif" font-size="13" fill="#5b4b6b">3</text>
+    <rect x="92" y="446" width="80" height="9" rx="4" fill="#e5dcf0"/>
+    <rect x="92" y="466" width="110" height="7" rx="3" fill="#efe8f6"/>
+
+    <rect x="76" y="516" width="156" height="88" rx="6" fill="#ffffff" stroke="#d9cfe9" stroke-width="2"/>
+    <text x="86" y="532" font-family="Arial, sans-serif" font-size="13" fill="#5b4b6b">4</text>
+    <rect x="92" y="546" width="80" height="9" rx="4" fill="#e5dcf0"/>
+  </g>
+
+  <rect x="278" y="166" width="650" height="470" rx="10" fill="#ffffff" stroke="#d9cfe9" stroke-width="2"/>
+  <rect x="302" y="190" width="602" height="422" rx="4" fill="#fdfcff" stroke="#e5dcf0" stroke-width="2"/>
+  <text x="340" y="254" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#3b2a4a">About Me</text>
+  <g font-family="Arial, sans-serif" font-size="24" fill="#5b4b6b">
+    <circle cx="348" cy="310" r="6" fill="#7b2d8e"/>
+    <text x="368" y="318">My name is Ana.</text>
+    <circle cx="348" cy="360" r="6" fill="#7b2d8e"/>
+    <text x="368" y="368">I am 10 years old.</text>
+    <circle cx="348" cy="410" r="6" fill="#7b2d8e"/>
+    <text x="368" y="418">My favorite game is Minecraft.</text>
+  </g>
+  <rect x="340" y="470" width="200" height="110" rx="8" fill="#efe8f6" stroke="#c9b8dd" stroke-width="2"/>
+  <text x="440" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#7b2d8e">imagem</text>
+
+  <rect x="948" y="166" width="276" height="470" rx="10" fill="#faf8fd" stroke="#d9cfe9" stroke-width="2"/>
+  <text x="968" y="198" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#5b4b6b">Notas do apresentador</text>
+  <g>
+    <rect x="968" y="220" width="236" height="10" rx="5" fill="#e5dcf0"/>
+    <rect x="968" y="244" width="220" height="10" rx="5" fill="#e5dcf0"/>
+    <rect x="968" y="268" width="236" height="10" rx="5" fill="#e5dcf0"/>
+    <rect x="968" y="292" width="180" height="10" rx="5" fill="#e5dcf0"/>
+    <rect x="968" y="330" width="236" height="10" rx="5" fill="#efe8f6"/>
+    <rect x="968" y="354" width="200" height="10" rx="5" fill="#efe8f6"/>
+  </g>
+
+  <text x="640" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#5b4b6b">Slide 1 de 4</text>
+
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <circle cx="236" cy="198" r="18" fill="#e4572e"/>
+    <text x="229" y="206" fill="#ffffff">1</text>
+    <circle cx="912" cy="198" r="18" fill="#e4572e"/>
+    <text x="905" y="206" fill="#ffffff">2</text>
+    <circle cx="1210" cy="198" r="18" fill="#e4572e"/>
+    <text x="1203" y="206" fill="#ffffff">3</text>
+  </g>
+  <text x="640" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    1 Slides · 2 Slide · 3 Notas
+  </text>
+</svg>

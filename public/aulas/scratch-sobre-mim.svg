@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Exemplo de página Sobre Mim no Scratch: título, foto e três fatos">
+  <rect width="1280" height="720" fill="#eef6ff"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#bcd4f0" stroke-width="3"/>
+  <path d="M36 56a20 20 0 0 1 20-20h1168a20 20 0 0 1 20 20v44H36z" fill="#2f6fd0"/>
+  <text x="64" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Projeto no Scratch</text>
+
+  <rect x="80" y="130" width="720" height="500" rx="14" fill="#fdfefe" stroke="#cfe0f5" stroke-width="3"/>
+  <text x="440" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#1f4e9c">Sobre Mim</text>
+
+  <circle cx="260" cy="330" r="90" fill="#ffe3b3" stroke="#e0a100" stroke-width="4"/>
+  <circle cx="232" cy="312" r="9" fill="#1f2937"/>
+  <circle cx="288" cy="312" r="9" fill="#1f2937"/>
+  <path d="M226 350q34 28 68 0" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M210 300q22-30 50-30t50 30" stroke="#8a5a00" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <g font-family="Arial, sans-serif" fill="#1f2937">
+    <rect x="394" y="252" width="300" height="14" rx="7" fill="#dbeafe"/>
+    <text x="394" y="300" font-size="24" font-weight="700">Meu nome é Ana.</text>
+    <rect x="394" y="320" width="340" height="14" rx="7" fill="#e8f0fb"/>
+    <text x="394" y="368" font-size="24" font-weight="700">Eu gosto de desenhar.</text>
+    <rect x="394" y="388" width="300" height="14" rx="7" fill="#e8f0fb"/>
+    <text x="394" y="436" font-size="24" font-weight="700">Meu jogo favorito é Minecraft.</text>
+    <rect x="394" y="456" width="260" height="14" rx="7" fill="#e8f0fb"/>
+  </g>
+
+  <g fill="#f7c948" stroke="#d9a400" stroke-width="3">
+    <path d="M690 180l9 20 22 2-17 14 5 22-19-12-19 12 5-22-17-14 22-2z"/>
+    <path d="M160 480l7 16 18 2-14 11 4 18-15-10-15 10 4-18-14-11 18-2z"/>
+  </g>
+
+
+
+  <rect x="840" y="130" width="364" height="500" rx="14" fill="#f7fbff" stroke="#cfe0f5" stroke-width="3"/>
+  <text x="868" y="174" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f4e9c">A página precisa ter</text>
+  <g font-family="Arial, sans-serif" font-size="20" fill="#334155">
+    <text x="868" y="226">1. Título grande: Sobre Mim</text>
+    <text x="868" y="272">2. Sua foto ou um desenho</text>
+    <text x="868" y="318">3. Seu nome</text>
+    <text x="868" y="364">4. Algo que você gosta</text>
+    <text x="868" y="410">5. Seu jogo favorito</text>
+    <text x="868" y="456">6. Uma cor de fundo</text>
+  </g>
+  <rect x="868" y="500" width="308" height="94" rx="12" fill="#fff8e1" stroke="#e0b100" stroke-width="2"/>
+  <text x="888" y="534" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#8a6a00">Dica</text>
+  <text x="888" y="562" font-family="Arial, sans-serif" font-size="17" fill="#6b5300">Um item por vez. Teste cada um</text>
+  <text x="888" y="584" font-family="Arial, sans-serif" font-size="17" fill="#6b5300">antes de passar para o próximo.</text>
+</svg>

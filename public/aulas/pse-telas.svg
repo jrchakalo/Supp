@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Tempo de tela: celular, tablet e TV somando horas por dia">
+  <rect width="1280" height="720" fill="#eef4fb"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#c3d5ea" stroke-width="3"/>
+  <text x="640" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#1f4e9c">Quanto tempo de tela por dia?</text>
+
+  <g>
+    <rect x="96" y="170" width="220" height="360" rx="28" fill="#1f2937"/>
+    <rect x="112" y="196" width="188" height="300" rx="12" fill="#dbeafe"/>
+    <circle cx="206" cy="512" r="10" fill="#94a3b8"/>
+    <text x="206" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#1f4e9c">2h</text>
+    <text x="206" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#42526e">celular</text>
+    <text x="206" y="566" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Celular</text>
+  </g>
+
+  <g>
+    <rect x="400" y="220" width="330" height="250" rx="18" fill="#1f2937"/>
+    <rect x="418" y="240" width="294" height="210" rx="8" fill="#dcfce7"/>
+    <text x="565" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#15803d">1h</text>
+    <text x="565" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#42526e">tablet</text>
+    <text x="565" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Tablet</text>
+  </g>
+
+  <g>
+    <rect x="800" y="200" width="380" height="250" rx="18" fill="#1f2937"/>
+    <rect x="818" y="220" width="344" height="210" rx="8" fill="#fff1c2"/>
+    <text x="990" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#8a6a00">3h</text>
+    <text x="990" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#42526e">TV</text>
+    <text x="990" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">TV</text>
+  </g>
+
+  <g>
+    <rect x="96" y="590" width="1088" height="44" rx="22" fill="#e8eef7"/>
+    <circle cx="140" cy="612" r="14" fill="#4c97ff"/>
+    <circle cx="330" cy="612" r="14" fill="#59c059"/>
+    <circle cx="520" cy="612" r="14" fill="#f7c948"/>
+    <circle cx="710" cy="612" r="14" fill="#e4572e"/>
+    <circle cx="900" cy="612" r="14" fill="#9966ff"/>
+    <circle cx="1090" cy="612" r="14" fill="#1f2937"/>
+    <text x="140" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#42526e">0h</text>
+    <text x="520" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#42526e">3h</text>
+    <text x="900" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#42526e">6h</text>
+    <text x="1090" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#42526e">8h</text>
+  </g>
+
+  <rect x="780" y="560" width="180" height="44" rx="22" fill="#e4572e"/>
+  <text x="870" y="589" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Total: 6h</text>
+</svg>

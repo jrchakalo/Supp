@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Anatomia do Word: faixa de opções, documento e salvar">
+  <rect width="1280" height="720" fill="#eaf1f9"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#bfcde0" stroke-width="3"/>
+  <path d="M36 56a20 20 0 0 1 20-20h1168a20 20 0 0 1 20 20v44H36z" fill="#1f4e9c"/>
+  <text x="64" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Documento1 - Word</text>
+  <circle cx="1186" cy="70" r="7" fill="#ffffff" opacity=".85"/>
+  <rect x="1206" y="66" width="12" height="9" fill="none" stroke="#ffffff" stroke-width="2" opacity=".85"/>
+  <text x="1160" y="77" font-family="Arial, sans-serif" font-size="20" fill="#ffffff" opacity=".85">—</text>
+
+  <rect x="36" y="100" width="1208" height="54" fill="#f4f7fb"/>
+  <text x="62" y="135" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f4e9c">Arquivo</text>
+  <text x="170" y="135" font-family="Arial, sans-serif" font-size="22" fill="#42526e">Página Inicial</text>
+  <text x="330" y="135" font-family="Arial, sans-serif" font-size="22" fill="#42526e">Inserir</text>
+  <text x="430" y="135" font-family="Arial, sans-serif" font-size="22" fill="#42526e">Layout</text>
+  <text x="545" y="135" font-family="Arial, sans-serif" font-size="22" fill="#42526e">Referências</text>
+  <rect x="56" y="146" width="92" height="4" rx="2" fill="#1f4e9c"/>
+
+  <rect x="36" y="154" width="1208" height="150" fill="#fbfcfe"/>
+  <line x1="36" y1="304" x2="1244" y2="304" stroke="#d9e2ef" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" fill="#42526e">
+    <text x="66" y="188" font-size="18" font-weight="700">Transferência</text>
+    <rect x="66" y="200" width="54" height="54" rx="10" fill="#e8eef8" stroke="#c7d4e6" stroke-width="2"/>
+    <text x="78" y="235" font-size="18" fill="#1f4e9c">Colar</text>
+
+    <text x="166" y="188" font-size="18" font-weight="700">Fonte</text>
+    <rect x="166" y="200" width="180" height="40" rx="8" fill="#ffffff" stroke="#c7d4e6" stroke-width="2"/>
+    <text x="180" y="226" font-size="20" font-weight="700">Calibri</text>
+    <text x="184" y="270" font-size="22" font-weight="700">B</text>
+    <text x="214" y="270" font-size="22" font-style="italic">I</text>
+    <text x="242" y="270" font-size="22" text-decoration="underline">U</text>
+
+    <text x="386" y="188" font-size="18" font-weight="700">Parágrafo</text>
+    <g stroke="#42526e" stroke-width="3" fill="none">
+      <path d="M386 210h44M386 222h44M386 234h60"/>
+      <path d="M470 210h44M470 222h44M470 234h60"/>
+    </g>
+
+    <text x="570" y="188" font-size="18" font-weight="700">Estilos</text>
+    <rect x="570" y="200" width="150" height="40" rx="8" fill="#e8eef8" stroke="#c7d4e6" stroke-width="2"/>
+    <text x="586" y="226" font-size="18" fill="#1f4e9c">Título 1</text>
+
+    <text x="760" y="188" font-size="18" font-weight="700">Salvar / nuvem</text>
+    <circle cx="800" cy="230" r="24" fill="#dff0e3" stroke="#2f9e61" stroke-width="3"/>
+    <path d="M788 230l8 8 16-18" stroke="#2f9e61" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="840" y="236" font-size="18" fill="#2f7d4b">Salvo</text>
+  </g>
+
+  <rect x="360" y="338" width="560" height="300" rx="6" fill="#ffffff" stroke="#c7d4e6" stroke-width="3"/>
+  <text x="410" y="392" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#1f2937">Meu documento</text>
+  <g font-family="Arial, sans-serif" font-size="20" fill="#5b6b82">
+    <rect x="410" y="420" width="450" height="12" rx="6" fill="#e3e9f3"/>
+    <rect x="410" y="446" width="450" height="12" rx="6" fill="#e3e9f3"/>
+    <rect x="410" y="472" width="380" height="12" rx="6" fill="#e3e9f3"/>
+    <rect x="410" y="516" width="200" height="14" rx="7" fill="#1f4e9c" opacity=".8"/>
+    <rect x="410" y="552" width="450" height="12" rx="6" fill="#e3e9f3"/>
+    <rect x="410" y="578" width="450" height="12" rx="6" fill="#e3e9f3"/>
+  </g>
+
+
+</svg>

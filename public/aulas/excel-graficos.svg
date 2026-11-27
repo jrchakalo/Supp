@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Três tipos de gráfico: colunas para comparar, linha para evolução e pizza para parte do todo">
+  <rect width="1280" height="720" fill="#eef7f2"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#b9d8c5" stroke-width="3"/>
+  <text x="640" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#1e6b3a">Qual gráfico usar?</text>
+
+  <g>
+    <rect x="70" y="130" width="356" height="470" rx="14" fill="#fbfefc" stroke="#cfe3d6" stroke-width="2"/>
+    <text x="248" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Colunas</text>
+    <text x="248" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">comparar valores</text>
+    <g>
+      <line x1="110" y1="500" x2="390" y2="500" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="110" y1="500" x2="110" y2="270" stroke="#94a3b8" stroke-width="3"/>
+      <rect x="140" y="400" width="52" height="100" fill="#4c97ff"/>
+      <rect x="210" y="350" width="52" height="150" fill="#4c97ff"/>
+      <rect x="280" y="300" width="52" height="200" fill="#4c97ff"/>
+      <rect x="350" y="440" width="40" height="60" fill="#4c97ff"/>
+      <text x="166" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Jan</text>
+      <text x="236" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Fev</text>
+      <text x="306" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Mar</text>
+      <text x="370" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Abr</text>
+    </g>
+    <text x="248" y="576" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">“Qual mês gastou mais?”</text>
+  </g>
+
+  <g>
+    <rect x="462" y="130" width="356" height="470" rx="14" fill="#fbfefc" stroke="#cfe3d6" stroke-width="2"/>
+    <text x="640" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Linha</text>
+    <text x="640" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">mostrar evolução</text>
+    <g>
+      <line x1="502" y1="500" x2="782" y2="500" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="502" y1="500" x2="502" y2="270" stroke="#94a3b8" stroke-width="3"/>
+      <polyline points="530,450 590,380 650,410 710,320 770,350" fill="none" stroke="#e4572e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="530" cy="450" r="8" fill="#e4572e"/>
+      <circle cx="590" cy="380" r="8" fill="#e4572e"/>
+      <circle cx="650" cy="410" r="8" fill="#e4572e"/>
+      <circle cx="710" cy="320" r="8" fill="#e4572e"/>
+      <circle cx="770" cy="350" r="8" fill="#e4572e"/>
+      <text x="530" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Jan</text>
+      <text x="590" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Fev</text>
+      <text x="650" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Mar</text>
+      <text x="710" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Abr</text>
+      <text x="770" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#42526e">Mai</text>
+    </g>
+    <text x="640" y="576" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">“Estou gastando mais ou menos?”</text>
+  </g>
+
+  <g>
+    <rect x="854" y="130" width="356" height="470" rx="14" fill="#fbfefc" stroke="#cfe3d6" stroke-width="2"/>
+    <text x="1032" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Pizza</text>
+    <text x="1032" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">mostrar parte do todo</text>
+    <g transform="translate(1032 360)">
+      <path d="M0 0L0 -130A130 130 0 0 1 112 65Z" fill="#4c97ff"/>
+      <path d="M0 0L112 65A130 130 0 0 1 -112 65Z" fill="#f7c948"/>
+      <path d="M0 0L-112 65A130 130 0 0 1 0 -130Z" fill="#e4572e"/>
+      <circle cx="0" cy="0" r="52" fill="#fbfefc"/>
+    </g>
+    <text x="1032" y="576" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4b6b58">“Quanto do total vai para cada coisa?”</text>
+  </g>
+
+  <text x="640" y="652" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    O gráfico precisa de título e de números que façam sentido.
+  </text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Cinco resíduos para separar: papel, plástico, vidro, orgânico e eletrônico">
+  <rect width="1280" height="720" fill="#f2f8f4"/>
+  <rect x="36" y="36" width="1208" height="648" rx="20" fill="#ffffff" stroke="#c3e0cf" stroke-width="3"/>
+  <text x="640" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#1e6b3a">Qual é o destino de cada resíduo?</text>
+
+  <g>
+    <rect x="70" y="160" width="210" height="380" rx="18" fill="#eef5ff" stroke="#9fc0ea" stroke-width="3"/>
+    <rect x="112" y="208" width="126" height="160" rx="6" fill="#ffffff" stroke="#4c97ff" stroke-width="4"/>
+    <line x1="132" y1="240" x2="218" y2="240" stroke="#9fc0ea" stroke-width="6"/>
+    <line x1="132" y1="270" x2="218" y2="270" stroke="#9fc0ea" stroke-width="6"/>
+    <line x1="132" y1="300" x2="200" y2="300" stroke="#9fc0ea" stroke-width="6"/>
+    <line x1="132" y1="330" x2="218" y2="330" stroke="#9fc0ea" stroke-width="6"/>
+    <text x="175" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#1f4e9c">1</text>
+    <text x="175" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Papel</text>
+  </g>
+
+  <g>
+    <rect x="300" y="160" width="210" height="380" rx="18" fill="#fdeeee" stroke="#e3a7a7" stroke-width="3"/>
+    <path d="M394 210h22c14 0 24 12 24 26v96c0 10-8 18-18 18h-34c-10 0-18-8-18-18v-96c0-14 10-26 24-26z" fill="#ffffff" stroke="#e4572e" stroke-width="4"/>
+    <rect x="398" y="192" width="14" height="20" fill="#e4572e"/>
+    <circle cx="405" cy="260" r="8" fill="#4c97ff"/>
+    <circle cx="405" cy="300" r="8" fill="#4c97ff"/>
+    <circle cx="405" cy="340" r="8" fill="#4c97ff"/>
+    <text x="405" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#a33a1f">2</text>
+    <text x="405" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Plástico</text>
+  </g>
+
+  <g>
+    <rect x="530" y="160" width="210" height="380" rx="18" fill="#eefaf0" stroke="#9ed3ad" stroke-width="3"/>
+    <path d="M604 204h62v22l-12 10v110c0 10-8 18-18 18h-14c-10 0-18-8-18-18V236l-12-10z" fill="#ffffff" stroke="#2f9e61" stroke-width="4"/>
+    <rect x="608" y="258" width="54" height="70" rx="6" fill="#dff0e3" stroke="#2f9e61" stroke-width="2"/>
+    <text x="635" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#1e6b3a">3</text>
+    <text x="635" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Vidro</text>
+  </g>
+
+  <g>
+    <rect x="760" y="160" width="210" height="380" rx="18" fill="#fbf4e8" stroke="#d9b57a" stroke-width="3"/>
+    <path d="M828 260c20-10 44-6 64 6 16 10 26 12 34 8-4 18-12 30-24 38-18 12-44 14-62 2-8-6-12-16-12-28z" fill="#f7c948" stroke="#b8860b" stroke-width="4"/>
+    <path d="M828 260c-6-24-2-42 8-56" fill="none" stroke="#6b4f00" stroke-width="10" stroke-linecap="round"/>
+    <text x="865" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#8a6a00">4</text>
+    <text x="865" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Orgânico</text>
+  </g>
+
+  <g>
+    <rect x="990" y="160" width="210" height="380" rx="18" fill="#fff1e8" stroke="#f0b48a" stroke-width="3"/>
+    <rect x="1040" y="220" width="110" height="160" rx="16" fill="#1f2937"/>
+    <rect x="1054" y="240" width="82" height="110" rx="6" fill="#dbeafe"/>
+    <circle cx="1095" cy="368" r="6" fill="#94a3b8"/>
+    <path d="M1095 300v-30h20" stroke="#2f9e61" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="1095" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#b45309">5</text>
+    <text x="1095" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Eletrônico</text>
+  </g>
+
+  <text x="640" y="608" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#8a3b1f">
+    Pense antes de jogar: cada resíduo tem um lugar certo.
+  </text>
+  <text x="640" y="650" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#5b7a68">
+    Papel · Plástico · Vidro · Orgânico · Eletrônico
+  </text>
+</svg>
