@@ -206,11 +206,15 @@ export function composeClassReport({
   goodPerformance,
 }: ClassReportInput): string {
   const names = normalizeAttendance(present);
+  /* Sem aluno o relatório abre com a frase padrão e PARA: descrever a
+     aprendizagem de quem não veio deixava o texto falso na plataforma. A frase
+     fica no começo de propósito — é assim que o status (no_students) é
+     reconhecido depois, tanto no Supp quanto no sync da Passaporte. */
+  if (names.length === 0) return 'Nenhum aluno compareceu.';
   const learning = sentence(template.learning);
   const activity = sentence(diversify(learning, template.activity));
   const parts = [clean(template.prefix), learning, activity];
   if (goodPerformance && template.praise) parts.push(sentence(template.praise));
-  if (names.length === 0) parts.push('Nenhum aluno compareceu.');
   return parts.filter(Boolean).join(' ');
 }
 

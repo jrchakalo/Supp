@@ -137,11 +137,12 @@ export function mapClass(classroom: PassaporteClass): ClassRow {
 
 export function reportStatus(classInfo: string | null | undefined): 'given' | 'no_students' {
   const text = stripAccents(classInfo ?? '').toLowerCase();
-  /* O texto da Passaporte varia: "Nenhum aluno compareceu", "alunos ausentes",
-     "sem alunos", "ninguém compareceu". Sem cobrir essas formas a aula sem aluno
-     entrava como dada (verde) em vez de sem alunos (amarelo). */
-  return /nenhum aluno compareceu|nenhum compareceu|ninguem compareceu|nao compareceu nenhum|alunos ausentes|estavam ausentes|sem alunos|nenhum(a)? (aluno|aluna)|0 alunos/.test(
-    text
+  /* Só a ABERTURA do relatório decide: o texto do professor começa com
+     "Nenhum aluno compareceu" quando a turma faltou. A frase no fim pode ser
+     sobra de um relatório salvo sem chamada e não significa turma vazia. */
+  const abertura = text.slice(0, 140);
+  return /nenhum aluno compareceu|nenhum compareceu|ninguem compareceu|nao compareceu nenhum|nao compareceram|alunos ausentes|estavam ausentes|sem alunos|0 alunos/.test(
+    abertura
   )
     ? 'no_students'
     : 'given';

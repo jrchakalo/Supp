@@ -23,9 +23,9 @@ test('adds the third sentence only with good performance', () => {
   assert.ok(text.endsWith('A turma testou com autonomia.'));
 });
 
-test('marks an empty class explicitly', () => {
+test('marks an empty class explicitly and skips the learning sentences', () => {
   const text = report.composeClassReport({ template, present: [], goodPerformance: true });
-  assert.ok(text.endsWith('Nenhum aluno compareceu.'));
+  assert.equal(text, 'Nenhum aluno compareceu.');
 });
 
 test('normalizes, dedupes and trims attendance', () => {
