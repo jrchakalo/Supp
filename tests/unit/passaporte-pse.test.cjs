@@ -1,17 +1,16 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { pseUnitNumber } = require('../../.test-build/passaporte/pse.js');
+const { pseLessonLabel } = require('../../.test-build/passaporte/pse.js');
 
-test('PSE segue o numero da aula do conteudo (A1 -> 1, A2 -> 2)', () => {
-  assert.equal(pseUnitNumber(1, 7), 1);
-  assert.equal(pseUnitNumber(2, 7), 2);
+test('PSE so tem Aula 1 e Aula 2 no relatorio', () => {
+  assert.equal(pseLessonLabel(1), 1);
+  assert.equal(pseLessonLabel(2), 2);
 });
 
-test('limita ao tamanho do livro e nunca cai abaixo da aula 1', () => {
-  assert.equal(pseUnitNumber(9, 7), 7);
-  assert.equal(pseUnitNumber(0, 7), 1);
-  assert.equal(pseUnitNumber(-2, 7), 1);
-  assert.equal(pseUnitNumber(Number.NaN, 7), 1);
-  assert.equal(pseUnitNumber(3, 0), 1);
+test('nao inventa aula 3 ou 4 no texto do relatorio', () => {
+  assert.equal(pseLessonLabel(3), 2);
+  assert.equal(pseLessonLabel(7), 2);
+  assert.equal(pseLessonLabel(0), 1);
+  assert.equal(pseLessonLabel(Number.NaN), 1);
 });

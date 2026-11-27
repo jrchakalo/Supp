@@ -1,10 +1,9 @@
 /**
- * PSE tem 2 aulas em looping (A1 → A2 → A1) e uma aula `no_students` repete a
- * mesma. O unit da plataforma acompanha o conteúdo da ocorrência — não avança
- * a cada relatório salvo.
+ * O PSE tem só duas aulas no Supp: Aula 1 e Aula 2. O relatório diz sempre 1 ou
+ * 2, conforme a aula dada — mesmo que a plataforma esteja em outra unidade.
+ * Na plataforma, o unit avança sozinho para a próxima unidade disponível.
  */
-export function pseUnitNumber(contentLesson: number, unitCount: number): number {
-  const total = Math.max(1, Math.trunc(unitCount) || 1);
+export function pseLessonLabel(contentLesson: number): 1 | 2 {
   const lesson = Math.trunc(contentLesson) || 1;
-  return Math.max(1, Math.min(lesson, total));
+  return Math.max(1, Math.min(lesson, 2)) as 1 | 2;
 }

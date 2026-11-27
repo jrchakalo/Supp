@@ -3,7 +3,7 @@ import { adminSelect } from '@/lib/supabase/admin';
 import { isProfessorRequest } from '@/lib/auth/session';
 import { normalizeStudents } from '@/lib/aula/class-report';
 import { isRemovedOccurrence } from '@/lib/agenda/removed';
-import { pseUnitNumber } from '@/lib/passaporte/pse';
+import { pseLessonLabel } from '@/lib/passaporte/pse';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -225,6 +225,11 @@ export async function POST(request: NextRequest) {
           ) ?? []
       )
     );
+    /* PSE avança a unidade da plataforma a cada relatório salvo (inclusive
+       no_students): o curso tem A1..A7 e não pode repetir a mesma unidade. */
+    const reportedUnits = new Set(
+      allPrior.flatMap((report) => report.unitBooks?.map((row) => row.book_unit_id) ?? [])
+    );
 
     /* PSE Teens and English cannot repeat a lesson in the platform. Always pick
        the next unreported unit/lesson, independent of the content's lesson. */
@@ -259,18 +264,18 @@ export async function POST(request: NextRequest) {
         classInfo = `Unit ${unitNumber} ; Lesson ${next.lesson + 1}: ${cleaned}`;
       }
     } else if (classroom.discipline === 'pse') {
-      /* PSE roda em 2 aulas (A1 → A2 → A1) e no_students repete a mesma.
-         O unit da plataforma segue o conteúdo da ocorrência; antes ele pulava
-         um sempre que o relatório era salvo e a turma aparecia em "Aula 4/5"
-         sem nunca ter dado essas aulas. */
-      const unitNumber = pseUnitNumber(contentLesson, book.bookUnits?.length ?? 1);
-      unit = book.bookUnits?.[unitNumber - 1] ?? unit;
+      /* Duas coisas separadas: a plataforma pega a próxima unidade disponível
+         (A1..A7, inclusive depois de no_students), mas o TEXTO do relatório diz
+         sempre Aula 1 ou Aula 2 — que é o que existe no Supp. */
+      const next = book.bookUnits?.find((row) => !reportedUnits.has(row.id));
+      if (next) unit = next;
       unitLesson = 0;
+      const lessonLabel = pseLessonLabel(contentLesson);
       const cleaned = text.replace(
         /^PSE(?:\s+Coding)?\s*;\s*Aula\s*\d+\s*[:\-–—]\s*/i,
         ''
       );
-      classInfo = `PSE Aula ${unitNumber} - ${cleaned}`;
+      classInfo = `PSE Aula ${lessonLabel} - ${cleaned}`;
     }
 
     const startHm = classroom.start_time?.slice(0, 5) ?? utcHm(occurrence.start_at);
