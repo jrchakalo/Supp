@@ -75,7 +75,6 @@ export default function ClassReportDialog({
   const [fallbackNames, setFallbackNames] = useState('');
   const [detailId, setDetailId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'good' | 'bad'>('good');
-  const [good, setGood] = useState(false);
   const [publish, setPublish] = useState(true);
   const [published, setPublished] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -83,7 +82,6 @@ export default function ClassReportDialog({
   const [result, setResult] = useState('');
   const [draftText, setDraftText] = useState('');
   const [textEdited, setTextEdited] = useState(false);
-  const [material, setMaterial] = useState<'com' | 'sem'>('com');
   const [copied, setCopied] = useState(false);
   const [retry, setRetry] = useState(0);
 
@@ -94,14 +92,12 @@ export default function ClassReportDialog({
     setFallbackNames(readFallback(classCode).join('\n'));
     setDetailId(null);
     setDetailTab('good');
-    setGood(false);
     setPublish(true);
     setPublished(false);
     setError('');
     setResult(savedText ?? '');
     setDraftText(savedText ?? '');
     setTextEdited(Boolean(savedText));
-    setMaterial('com');
     setCopied(false);
 
     let cancelled = false;
@@ -125,8 +121,6 @@ export default function ClassReportDialog({
         setDraftText(saved.text);
         setTextEdited(true);
       }
-      if (saved?.material === 'sem' || saved?.material === 'com') setMaterial(saved.material);
-      if (saved?.goodPerformance === true) setGood(true);
 
       if (rosterResponse.status === 'fulfilled' && rosterResponse.value.ok) {
         const roster = Array.isArray(rosterResponse.value.payload?.students)
@@ -195,6 +189,19 @@ export default function ClassReportDialog({
     () => students.filter((student) => student.present).map((student) => student.name),
     [students]
   );
+  /* Livro e destaque são POR ALUNO. O texto do relatório usa "bom desempenho"
+     quando pelo menos um presente tem o feedback de destaque. */
+  const good = useMemo(
+    () =>
+      students.some(
+        (student) => student.present && student.feedbacks.includes(goodFeedback(track))
+      ),
+    [students, track]
+  );
+  const material = useMemo<'com' | 'sem'>(
+    () => (students.some((student) => student.present && student.hasMaterial) ? 'com' : 'sem'),
+    [students]
+  );
   const preview = useMemo(
     () => composeClassReport({ template, present, goodPerformance: good }),
     [template, present, good]
@@ -225,28 +232,6 @@ export default function ClassReportDialog({
         hasMaterial: presentNext ? current.hasMaterial ?? true : false,
       };
     });
-  };
-
-  const toggleGood = () => {
-    const next = !good;
-    setGood(next);
-    setResult('');
-    setStudents((current) =>
-      current.map((student) => {
-        if (!student.present) return student;
-        const has = student.feedbacks.includes(goodFeedback(track));
-        if (next && !has) {
-          return { ...student, feedbacks: [...student.feedbacks, goodFeedback(track)] };
-        }
-        if (!next && has) {
-          return {
-            ...student,
-            feedbacks: student.feedbacks.filter((value) => value !== goodFeedback(track)),
-          };
-        }
-        return student;
-      })
-    );
   };
 
   const toggleFeedback = (student: StudentAttendance, value: string) => {
@@ -668,11 +653,47 @@ export default function ClassReportDialog({
                                     points !== 0 ? ` (${points > 0 ? '+' : ''}${points})` : ''
                                   }`}
                             </button>
+                            {student.present ? (
+                              <div className="mt-1 flex flex-wrap gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateStudent(student.id, (current) => ({
+                                      ...current,
+                                      hasMaterial: !current.hasMaterial,
+                                    }))
+                                  }
+                                  aria-pressed={student.hasMaterial === true}
+                                  className={
+                                    student.hasMaterial
+                                      ? 'rounded-md border border-emerald-400/60 bg-emerald-400/10 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-emerald-600'
+                                      : 'rounded-md border border-[var(--line-soft)] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[var(--muted)]'
+                                  }
+                                >
+                                  {student.hasMaterial ? 'Livro ✓' : 'Sem livro'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleFeedback(student, goodFeedback(track))}
+                                  aria-pressed={student.feedbacks.includes(goodFeedback(track))}
+                                  className={
+                                    student.feedbacks.includes(goodFeedback(track))
+                                      ? 'rounded-md border border-[var(--accent)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[var(--ink)]'
+                                      : 'rounded-md border border-[var(--line-soft)] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[var(--muted)]'
+                                  }
+                                >
+                                  Destaque
+                                </button>
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       );
                     })}
                   </div>
+                  <p className="mt-2 text-[10px] font-semibold text-[var(--muted)]">
+                    Livro e destaque são por aluno: use os botões ao lado de cada nome.
+                  </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <button
                       type="button"
@@ -693,25 +714,6 @@ export default function ClassReportDialog({
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={good}
-                onClick={toggleGood}
-                className={
-                  good
-                    ? 'rounded-lg border-2 border-[var(--accent)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--ink)]'
-                    : 'rounded-lg border border-[var(--line-soft)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--muted)]'
-                }
-              >
-                Bom desempenho: {good ? 'on' : 'off'}
-              </button>
-              <span className="text-[10px] font-semibold text-[var(--muted)]">
-                Liga o terceiro feedback de +80 em todos os presentes.
-              </span>
-            </div>
-
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -729,26 +731,6 @@ export default function ClassReportDialog({
               <span className="text-[10px] font-semibold text-[var(--muted)]">
                 Cria ou atualiza o report de hoje com os feedbacks selecionados.
               </span>
-            </div>
-
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[var(--muted)]">
-                Livro didático
-              </span>
-              {(['com', 'sem'] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setMaterial(value)}
-                  className={
-                    material === value
-                      ? 'rounded-lg border-2 border-[var(--accent)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--ink)]'
-                      : 'rounded-lg border border-[var(--line-soft)] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[var(--muted)]'
-                  }
-                >
-                  {value === 'com' ? 'Com livro' : 'Sem livro'}
-                </button>
-              ))}
             </div>
 
             <div className="mt-4 rounded-2xl border-2 border-[var(--line-soft)] bg-[var(--surface-2)] p-3">

@@ -1056,6 +1056,9 @@ export default function AulaPage() {
   const lessonSlide = beat?.slide;
   const segment = activeLesson?.segments.find((item) => item.id === beat?.segmentId);
   const reportTemplate = activeLesson?.segments.find((item) => item.classReport)?.classReport;
+  /* O botão do class report só existe no bloco de intervalo (o bloco que tem
+     o template). Fora dele, o professor não deve ser convidado a preencher. */
+  const isReportSegment = Boolean(segment?.classReport);
   const quizSlide = quizSlides[quizIndex];
   const currentSlide = mode === 'quiz' ? quizSlide : beat?.slide;
   const totalItems = mode === 'quiz' ? quizSlides.length : beats.length;
@@ -4416,7 +4419,7 @@ export default function AulaPage() {
                 </button>
               ) : null}
 
-              {mode === 'lesson' && reportTemplate ? (
+              {mode === 'lesson' && isReportSegment ? (
                 <button
                   type="button"
                   onClick={() => setClassReportOpen(true)}
