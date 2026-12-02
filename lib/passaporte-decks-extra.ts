@@ -52,14 +52,26 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'm3c2-p3-a1': {
     id: 'm3c2-p3-a1',
-    title: "P3 · Aula 1 — Prototipar: o primeiro protótipo (App Inventor)",
+    title: "P3 · Aula 1 — Descobrir: um app para proteger um animal (App Inventor)",
     questions: [
-      { id: 'p3a1-01', tier: 1, text: "Protótipo é…", options: ["A versão final","A menor coisa que já funciona","Um desenho sem função","Um bug"], correctIndex: 1, explanation: "Protótipo prova a ideia com o mínimo." },
-      { id: 'p3a1-02', tier: 1, text: "No App Inventor, a tela é montada no…", options: ["Blocks","Designer","Companion","Play Store"], correctIndex: 1, explanation: "O Designer monta a interface." },
-      { id: 'p3a1-03', tier: 2, text: "A primeira ação de um botão aparece em…", options: ["Designer","Blocks","Media","Settings"], correctIndex: 1, explanation: "Blocks liga eventos a ações." },
-      { id: 'p3a1-04', tier: 2, text: "O que não é essencial para o primeiro protótipo?", options: ["Título","Uma ação","Muitas animações","Um componente"], correctIndex: 2, explanation: "Animação fica para depois." },
-      { id: 'p3a1-05', tier: 3, text: "Testar o protótipo serve para…", options: ["Gastar tempo","Descobrir o que falha","Nota","Enfeitar"], correctIndex: 1, explanation: "Teste revela o próximo passo." },
-      { id: 'p3a1-06', tier: 3, text: "Um bom protótipo responde a qual pergunta?", options: ["A ideia funciona?","O app é bonito?","Tem muitas telas?","Ganha dinheiro?"], correctIndex: 0, explanation: "O protótipo valida a ideia." },
+      { id: 'p3a1-01', tier: 1, text: "Cuidar de um animal com ética é…", options: ["Dar comida e esquecer", "Tratar com respeito e responsabilidade", "Só brincar quando quer", "Deixar preso o dia todo"], correctIndex: 1, explanation: "Ética é assumir o cuidado todos os dias." },
+      { id: 'p3a1-02', tier: 1, text: "Qual animal é o exemplo do projeto?", options: ["Panda-vermelho", "Leão", "Golfinho", "Galo"], correctIndex: 0, explanation: "O manual usa o panda-vermelho como exemplo." },
+      { id: 'p3a1-03', tier: 2, text: "O ODS 15 fala de…", options: ["Vida terrestre", "Energia limpa", "Água potável", "Trabalho decente"], correctIndex: 0, explanation: "ODS 15: proteger a vida terrestre." },
+      { id: 'p3a1-04', tier: 2, text: "No App Inventor, a tela é montada no…", options: ["Blocks", "Designer", "Companion", "Play Store"], correctIndex: 1, explanation: "O Designer monta a interface." },
+      { id: 'p3a1-05', tier: 3, text: "O bloco que abre outra tela é…", options: ["abrir outra tela", "fechar tela", "tocar som", "girar"], correctIndex: 0, explanation: "É o bloco de navegação entre telas." },
+      { id: 'p3a1-06', tier: 3, text: "Um app de proteção animal precisa…", options: ["Só ser bonito", "Informar e ajudar as pessoas", "Ter muitos botões", "Ganhar dinheiro"], correctIndex: 1, explanation: "O app existe para informar e mobilizar." },
+    ],
+  },
+  'm3c2-p3-a5': {
+    id: 'm3c2-p3-a5',
+    title: "P3 · Aula 5 — Prototipar: o primeiro protótipo (App Inventor)",
+    questions: [
+      { id: 'p3a5-01', tier: 1, text: "Protótipo é…", options: ["A versão final","A menor coisa que já funciona","Um desenho sem função","Um bug"], correctIndex: 1, explanation: "Protótipo prova a ideia com o mínimo." },
+      { id: 'p3a5-02', tier: 1, text: "No App Inventor, a tela é montada no…", options: ["Blocks","Designer","Companion","Play Store"], correctIndex: 1, explanation: "O Designer monta a interface." },
+      { id: 'p3a5-03', tier: 2, text: "A primeira ação de um botão aparece em…", options: ["Designer","Blocks","Media","Settings"], correctIndex: 1, explanation: "Blocks liga eventos a ações." },
+      { id: 'p3a5-04', tier: 2, text: "O que não é essencial para o primeiro protótipo?", options: ["Título","Uma ação","Muitas animações","Um componente"], correctIndex: 2, explanation: "Animação fica para depois." },
+      { id: 'p3a5-05', tier: 3, text: "Testar o protótipo serve para…", options: ["Gastar tempo","Descobrir o que falha","Nota","Enfeitar"], correctIndex: 1, explanation: "Teste revela o próximo passo." },
+      { id: 'p3a5-06', tier: 3, text: "Um bom protótipo responde a qual pergunta?", options: ["A ideia funciona?","O app é bonito?","Tem muitas telas?","Ganha dinheiro?"], correctIndex: 0, explanation: "O protótipo valida a ideia." },
     ],
   },
   'm5c2-p5-a1': {
