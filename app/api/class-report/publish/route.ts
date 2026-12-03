@@ -272,7 +272,7 @@ export async function POST(request: NextRequest) {
       unitLesson = 0;
       const lessonLabel = pseLessonLabel(contentLesson);
       const cleaned = text.replace(
-        /^PSE(?:\s+Coding)?\s*;\s*Aula\s*\d+\s*[:\-–—]\s*/i,
+        /^PSE(?:\s+Coding(?:\s+\d+)?)?\s*;\s*Aula\s*\d+\s*[:\-–—]\s*/i,
         ''
       );
       classInfo = `PSE Aula ${lessonLabel} - ${cleaned}`;
