@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Estrutura do app do animal: menu, tela do animal e tela de ONGs e dicas, com navegação">
+  <rect width="1280" height="720" fill="#eef4fb"/>
+  <rect x="30" y="30" width="1220" height="660" rx="20" fill="#ffffff" stroke="#c3d5ea" stroke-width="3"/>
+  <text x="640" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#1f4e9c">A estrutura do app do animal</text>
+
+  <!-- Phone 1: Menu -->
+  <g>
+    <rect x="70" y="120" width="300" height="500" rx="26" fill="#1f2937"/>
+    <rect x="84" y="144" width="272" height="452" rx="12" fill="#f8fbff"/>
+    <text x="220" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1f4e9c">EcoLiga</text>
+    <text x="220" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#64748b">Proteja um animal</text>
+    <rect x="112" y="250" width="216" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="220" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">Animal</text>
+    <rect x="112" y="322" width="216" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="220" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#15803d">ONGs</text>
+    <rect x="112" y="394" width="216" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="220" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#b45309">Dicas</text>
+    <text x="220" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8">tela 1 · menu</text>
+  </g>
+
+  <!-- Phone 2: Animal -->
+  <g>
+    <rect x="490" y="120" width="300" height="500" rx="26" fill="#1f2937"/>
+    <rect x="504" y="144" width="272" height="452" rx="12" fill="#f8fbff"/>
+    <text x="640" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f4e9c">Panda-vermelho</text>
+    <rect x="536" y="200" width="208" height="108" rx="8" fill="#ffe3b3" stroke="#d97706" stroke-width="2"/>
+    <text x="640" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#8a5a00">imagem do animal</text>
+    <g font-family="Arial, sans-serif" font-size="15" fill="#1f2937">
+      <text x="536" y="338">Status: vulnerável</text>
+      <text x="536" y="366">População: ~10.000</text>
+      <text x="536" y="394">Habitat: Himalaia</text>
+      <text x="536" y="422">Ameaça: perda de habitat</text>
+    </g>
+    <rect x="536" y="456" width="208" height="46" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <text x="640" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">Voltar</text>
+    <text x="640" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8">tela 2 · animal</text>
+  </g>
+
+  <!-- Phone 3: ONGs e dicas -->
+  <g>
+    <rect x="910" y="120" width="300" height="500" rx="26" fill="#1f2937"/>
+    <rect x="924" y="144" width="272" height="452" rx="12" fill="#f8fbff"/>
+    <text x="1060" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1f4e9c">ONGs e dicas</text>
+    <g font-family="Arial, sans-serif" font-size="15" fill="#1f2937">
+      <rect x="948" y="206" width="224" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="964" y="230">1. WWF</text>
+      <text x="964" y="250" fill="#64748b">protege habitats</text>
+      <rect x="948" y="278" width="224" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="964" y="302">2. Instituto Onça-Pintada</text>
+      <text x="964" y="322" fill="#64748b">pesquisa e conservação</text>
+      <rect x="948" y="350" width="224" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="964" y="374">3. Dica: não compre</text>
+      <text x="964" y="394" fill="#8a5a00">produtos de origem animal</text>
+    </g>
+    <rect x="948" y="456" width="224" height="46" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <text x="1060" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">Voltar</text>
+    <text x="1060" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8">tela 3 · ONGs/dicas</text>
+  </g>
+
+  <!-- Navegação -->
+  <g stroke="#e4572e" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <path d="M374 300h104"/>
+    <path d="M486 360H378"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#e4572e"/>
+    </marker>
+  </defs>
+  <text x="426" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#8a3b1f">Animal</text>
+  <text x="432" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#8a3b1f">Voltar</text>
+
+
+  <text x="640" y="664" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    1 Menu · 2 Animal · 3 ONGs/Dicas — e o botão Voltar sempre volta ao menu.
+  </text>
+</svg>

@@ -64,14 +64,14 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'm3c2-p3-a5': {
     id: 'm3c2-p3-a5',
-    title: "P3 · Aula 5 — Prototipar: o primeiro protótipo (App Inventor)",
+    title: "P3 · Aula 5 — Prototipar: montar as telas do app do animal (App Inventor)",
     questions: [
-      { id: 'p3a5-01', tier: 1, text: "Protótipo é…", options: ["A versão final","A menor coisa que já funciona","Um desenho sem função","Um bug"], correctIndex: 1, explanation: "Protótipo prova a ideia com o mínimo." },
-      { id: 'p3a5-02', tier: 1, text: "No App Inventor, a tela é montada no…", options: ["Blocks","Designer","Companion","Play Store"], correctIndex: 1, explanation: "O Designer monta a interface." },
-      { id: 'p3a5-03', tier: 2, text: "A primeira ação de um botão aparece em…", options: ["Designer","Blocks","Media","Settings"], correctIndex: 1, explanation: "Blocks liga eventos a ações." },
-      { id: 'p3a5-04', tier: 2, text: "O que não é essencial para o primeiro protótipo?", options: ["Título","Uma ação","Muitas animações","Um componente"], correctIndex: 2, explanation: "Animação fica para depois." },
-      { id: 'p3a5-05', tier: 3, text: "Testar o protótipo serve para…", options: ["Gastar tempo","Descobrir o que falha","Nota","Enfeitar"], correctIndex: 1, explanation: "Teste revela o próximo passo." },
-      { id: 'p3a5-06', tier: 3, text: "Um bom protótipo responde a qual pergunta?", options: ["A ideia funciona?","O app é bonito?","Tem muitas telas?","Ganha dinheiro?"], correctIndex: 0, explanation: "O protótipo valida a ideia." },
+      { id: 'p3a5-01', tier: 1, text: "O que a ficha do animal vira no app?", options: ["A tela do animal", "O menu", "O quiz", "Um som"], correctIndex: 0, explanation: "Cada campo da ficha vira um Label na tela do animal." },
+      { id: 'p3a5-02', tier: 1, text: "O botão Voltar da tela do animal abre qual tela?", options: ["Animal", "Menu", "ONGs", "Quiz"], correctIndex: 1, explanation: "O Voltar sempre volta ao menu." },
+      { id: 'p3a5-03', tier: 2, text: "No App Inventor, a tela é montada no…", options: ["Blocks", "Designer", "Companion", "Play Store"], correctIndex: 1, explanation: "O Designer monta a interface." },
+      { id: 'p3a5-04', tier: 2, text: "A ação do botão é montada no…", options: ["Designer", "Blocks", "Media", "Settings"], correctIndex: 1, explanation: "Blocks liga o evento à ação." },
+      { id: 'p3a5-05', tier: 3, text: "Qual é o caminho completo do teste?", options: ["Menu → Animal → ONGs sem voltar", "Menu → Animal → Voltar → ONGs → Voltar", "Animal → Menu → Animal", "Só abrir o menu"], correctIndex: 1, explanation: "O teste passa por todas as telas e volta ao menu." },
+      { id: 'p3a5-06', tier: 3, text: "A ficha do animal serve para…", options: ["Enfeitar o caderno", "Dar o conteúdo da tela", "Escolher a cor do app", "Ganhar pontos"], correctIndex: 1, explanation: "A ficha é a fonte dos dados que o app mostra." },
     ],
   },
   'm5c2-p5-a1': {
