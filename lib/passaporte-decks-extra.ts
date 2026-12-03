@@ -112,14 +112,26 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'pse-a3': {
     id: 'pse-a3',
-    title: "PSE Coding · Aula 3 — Pulo, gravidade e plataformas (Scratch)",
+    title: "PSE Coding 2 · Aula extra 3 — Plataforma da Limpeza (Scratch)",
     questions: [
-      { id: 'psea3-01', tier: 1, text: "Gravidade faz o sprite…", options: ["Subir","Cair","Sumir","Girar"], correctIndex: 1, explanation: "A gravidade puxa para baixo." },
-      { id: 'psea3-02', tier: 1, text: "O pulo acontece quando…", options: ["A gravidade aumenta","O impulso vence a gravidade","O sprite para","O cenário muda"], correctIndex: 1, explanation: "O impulso dá velocidade para cima." },
-      { id: 'psea3-03', tier: 2, text: "A colisão serve para…", options: ["Atravessar o chão","Parar no chão","Aumentar o lag","Mudar a cor"], correctIndex: 1, explanation: "A colisão impede a queda infinita." },
-      { id: 'psea3-04', tier: 2, text: "Pular só no chão evita…", options: ["Pulo duplo infinito","Gravidade","Colisão","Cenário"], correctIndex: 0, explanation: "Sem a checagem, o jogador sobe para sempre." },
-      { id: 'psea3-05', tier: 3, text: "Ajustar a gravidade muda…", options: ["A cor","A sensação do pulo","O nome","O som"], correctIndex: 1, explanation: "Gravidade e impulso definem o toque." },
-      { id: 'psea3-06', tier: 3, text: "Um bom jogo de plataforma precisa de…", options: ["Só cenário","Chão, pulo e obstáculos justos","Muitos textos","Nenhum teste"], correctIndex: 1, explanation: "A base é a física previsível." },
+      { id: 'psea3-01', tier: 1, text: "A gravidade puxa o sprite para…", options: ["Cima", "Baixo", "Os lados", "O centro"], correctIndex: 1, explanation: "A gravidade puxa para baixo." },
+      { id: 'psea3-02', tier: 1, text: "O pulo só funciona se o herói estiver…", options: ["No ar", "Tocando no chão", "Escondido", "Parado no menu"], correctIndex: 1, explanation: "O pulo checa se está tocando o chão." },
+      { id: 'psea3-03', tier: 2, text: "O lixo some quando…", options: ["O herói encosta nele", "O jogo começa", "O cenário muda", "O herói pula"], correctIndex: 0, explanation: "A coleta é por toque (tocando em Herói)." },
+      { id: 'psea3-04', tier: 2, text: "O placar guarda…", options: ["A cor do herói", "Os pontos", "O nome do jogo", "O som"], correctIndex: 1, explanation: "A variável pontos guarda a coleta." },
+      { id: 'psea3-05', tier: 3, text: "O jogo termina quando o herói…", options: ["Coleta 5 lixos", "Coleta 1 lixo", "Fica parado", "Pula 1 vez"], correctIndex: 0, explanation: "Com 5 pontos, o cenário de vitória aparece." },
+      { id: 'psea3-06', tier: 3, text: "Uma plataforma serve para…", options: ["Decorar o cenário", "Dar um chão elevado para pular", "Apagar o herói", "Trocar a cor"], correctIndex: 1, explanation: "A plataforma é um chão elevado." },
+    ],
+  },
+  'pse-c1-a3': {
+    id: 'pse-c1-a3',
+    title: "PSE Coding 1 · Aula extra 3 — O cartaz interativo do bem-estar (Scratch)",
+    questions: [
+      { id: 'psec1a3-01', tier: 1, text: "Qual hábito faz bem ao corpo?", options: ["Beber água", "Ficar o dia todo na tela", "Pular o almoço", "Dormir 2 horas"], correctIndex: 0, explanation: "Beber água hidrata o corpo." },
+      { id: 'psec1a3-02', tier: 1, text: "Qual hábito faz bem às emoções?", options: ["Brincar com amigos", "Gritar com todos", "Ficar sozinho o dia todo", "Não dormir"], correctIndex: 0, explanation: "Brincar traz alegria e amizade." },
+      { id: 'psec1a3-03', tier: 2, text: "No Scratch, clicar em um sprite é…", options: ["Um evento", "Um cenário", "Uma variável", "Um som"], correctIndex: 0, explanation: "O clique dispara um evento." },
+      { id: 'psec1a3-04', tier: 2, text: "Para o sprite falar, usamos o bloco…", options: ["diga", "mova", "espere", "gire"], correctIndex: 0, explanation: "O bloco diga mostra o balão de fala." },
+      { id: 'psec1a3-05', tier: 3, text: "Para contar os hábitos clicados, usamos…", options: ["Uma variável pontos", "Um cenário", "Um som", "Um sprite"], correctIndex: 0, explanation: "A variável guarda o número." },
+      { id: 'psec1a3-06', tier: 3, text: "O cartaz muda de cenário quando…", options: ["Os 4 hábitos são clicados", "O jogo abre", "O sprite fala", "A bandeira é clicada"], correctIndex: 0, explanation: "Com 4 pontos, o cenário Dia saudável aparece." },
     ],
   },
   'ib-word-2': {

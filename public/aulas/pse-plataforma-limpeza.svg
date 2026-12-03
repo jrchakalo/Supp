@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Cena do jogo Plataforma da Limpeza: herói, chão, plataformas, lixos e poluição">
+  <rect width="1280" height="720" fill="#eaf4ff"/>
+  <rect x="30" y="30" width="1220" height="660" rx="20" fill="#ffffff" stroke="#bcd4f0" stroke-width="3"/>
+  <text x="640" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1f4e9c">Plataforma da Limpeza</text>
+
+  <!-- Stage -->
+  <rect x="60" y="100" width="900" height="540" rx="14" fill="#dff2ff" stroke="#93c5fd" stroke-width="3"/>
+  <!-- sol e nuvem -->
+  <circle cx="160" cy="160" r="34" fill="#fde68a"/>
+  <g fill="#cbd5e1">
+    <circle cx="760" cy="170" r="30"/>
+    <circle cx="800" cy="160" r="38"/>
+    <circle cx="842" cy="174" r="28"/>
+    <rect x="752" y="168" width="110" height="34" rx="17"/>
+  </g>
+  <text x="806" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#64748b">poluição</text>
+
+  <!-- chão -->
+  <rect x="60" y="540" width="900" height="100" fill="#86c06c"/>
+  <rect x="60" y="540" width="900" height="12" fill="#5f9e4a"/>
+  <!-- plataformas -->
+  <rect x="300" y="420" width="220" height="22" rx="6" fill="#a16207"/>
+  <rect x="610" y="330" width="180" height="22" rx="6" fill="#a16207"/>
+
+  <!-- herói -->
+  <g>
+    <circle cx="190" cy="480" r="38" fill="#f59e0b"/>
+    <circle cx="176" cy="472" r="5" fill="#1f2937"/>
+    <circle cx="204" cy="472" r="5" fill="#1f2937"/>
+    <path d="M176 494q14 10 28 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="176" y="514" width="28" height="26" rx="6" fill="#2563eb"/>
+    <text x="190" y="566" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937">herói</text>
+  </g>
+
+  <!-- lixos -->
+  <g>
+    <rect x="360" y="386" width="22" height="34" rx="6" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="366" y="378" width="10" height="10" fill="#1d4ed8"/>
+    <text x="371" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">plástico</text>
+
+    <rect x="450" y="396" width="30" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="465" y="414" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8a5a00">papel</text>
+
+    <rect x="650" y="296" width="20" height="34" rx="4" fill="#d1d5db" stroke="#6b7280" stroke-width="2"/>
+    <text x="660" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#374151">lata</text>
+
+    <path d="M700 380c8-10 24-6 30 4-8 12-24 12-30-4z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+    <text x="715" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8a5a00">orgânico</text>
+
+    <rect x="780" y="480" width="26" height="40" rx="5" fill="#1f2937"/>
+    <rect x="786" y="486" width="14" height="20" fill="#86efac"/>
+    <text x="793" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1f2937">eletrônico</text>
+  </g>
+
+  <!-- pontos -->
+  <rect x="790" y="100" width="150" height="54" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="865" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">Pontos: 0/5</text>
+
+  <!-- legenda -->
+  <g font-family="Arial, sans-serif" font-size="17" fill="#1f2937">
+    <rect x="990" y="120" width="230" height="330" rx="14" fill="#f8fbff" stroke="#c3d5ea" stroke-width="2"/>
+    <text x="1010" y="158" font-size="19" font-weight="700" fill="#1f4e9c">O que tem na cena</text>
+    <text x="1010" y="198">Herói: você controla</text>
+    <text x="1010" y="232">Chão: impede a queda</text>
+    <text x="1010" y="266">Plataformas: para pular</text>
+    <text x="1010" y="300">Lixo: +1 ponto</text>
+    <text x="1010" y="334">Poluição: evite</text>
+    <text x="1010" y="368">5 lixos = vitória</text>
+    <text x="1010" y="402">Pulo: tecla espaço</text>
+  </g>
+  <text x="640" y="664" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    Pule, colete 5 lixos e evite a poluição.
+  </text>
+</svg>

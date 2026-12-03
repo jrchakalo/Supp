@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Cartaz interativo do bem-estar com quatro hábitos: água, fruta, brincar e dormir">
+  <rect width="1280" height="720" fill="#fff7ed"/>
+  <rect x="30" y="30" width="1220" height="660" rx="20" fill="#ffffff" stroke="#fcd9b6" stroke-width="3"/>
+  <text x="640" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#b45309">Cartaz interativo do bem-estar</text>
+
+  <!-- cards -->
+  <g>
+    <rect x="70" y="140" width="250" height="320" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="3"/>
+    <path d="M195 210c-28 36-36 52-36 70a36 36 0 0 0 72 0c0-18-8-34-36-70z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="195" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#1e3a8a">Água</text>
+    <text x="195" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1e40af">beber água</text>
+    <text x="195" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1d4ed8">+1 ponto</text>
+  </g>
+
+  <g>
+    <rect x="350" y="140" width="250" height="320" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="3"/>
+    <circle cx="475" cy="265" r="58" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>
+    <path d="M475 215c-8 14-8 24 0 30 8-6 8-16 0-30z" fill="#22c55e"/>
+    <text x="475" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#166534">Fruta</text>
+    <text x="475" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#15803d">comer fruta</text>
+    <text x="475" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#15803d">+1 ponto</text>
+  </g>
+
+  <g>
+    <rect x="630" y="140" width="250" height="320" rx="18" fill="#fefce8" stroke="#fde047" stroke-width="3"/>
+    <circle cx="755" cy="265" r="56" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+    <path d="M700 265h110M755 210v110" stroke="#a16207" stroke-width="4"/>
+    <text x="755" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#854d0e">Brincar</text>
+    <text x="755" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#a16207">brincar lá fora</text>
+    <text x="755" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a16207">+1 ponto</text>
+  </g>
+
+  <g>
+    <rect x="910" y="140" width="250" height="320" rx="18" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="3"/>
+    <path d="M1035 210a52 52 0 1 0 36 88 44 44 0 0 1-36-88z" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/>
+    <text x="1035" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#5b21b6">Dormir</text>
+    <text x="1035" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6d28d9">dormir bem</text>
+    <text x="1035" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#6d28d9">+1 ponto</text>
+  </g>
+
+  <!-- points / victory -->
+  <rect x="250" y="520" width="360" height="90" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+  <text x="430" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#8a5a00">Pontos: 0/4</text>
+  <text x="430" y="588" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#8a5a00">Clique nos 4 hábitos</text>
+
+  <rect x="680" y="520" width="380" height="90" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="3"/>
+  <text x="870" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#047857">4 pontos = Dia saudável!</text>
+  <text x="870" y="588" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#047857">O cenário muda quando completa.</text>
+
+  <text x="640" y="664" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#8a3b1f">
+    Cada hábito vale 1 ponto; o quarto clique muda o cenário para “Dia saudável”.
+  </text>
+</svg>
