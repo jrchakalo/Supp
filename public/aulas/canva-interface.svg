@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Mapa da tela do Canva: modelos à esquerda, canvas no centro e botão de download no topo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2340"/><stop offset="1" stop-color="#123b4d"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#00101c" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="90" y="85" fill="#ffffff" font-family="Arial, sans-serif" font-size="48" font-weight="700">A tela do Canva</text>
+  <text x="92" y="130" fill="#a9e7ff" font-family="Arial, sans-serif" font-size="24">Modelo, canvas e download</text>
+
+  <!-- App window -->
+  <g filter="url(#soft)">
+    <rect x="80" y="170" width="1440" height="650" rx="18" fill="#f7f9fc"/>
+    <!-- Top bar -->
+    <rect x="80" y="170" width="1440" height="70" rx="18" fill="#ffffff"/>
+    <circle cx="120" cy="205" r="14" fill="#7b61ff"/>
+    <text x="148" y="214" fill="#1b2340" font-family="Arial, sans-serif" font-size="22" font-weight="700">Canva</text>
+    <rect x="1080" y="188" width="150" height="42" rx="12" fill="#eef1f7"/>
+    <text x="1155" y="215" text-anchor="middle" fill="#4d5a75" font-family="Arial, sans-serif" font-size="18">Visualizar</text>
+    <rect x="1250" y="188" width="220" height="42" rx="12" fill="#7b61ff"/>
+    <text x="1360" y="215" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Compartilhar</text>
+
+    <!-- Sidebar -->
+    <rect x="80" y="240" width="300" height="580" fill="#ffffff"/>
+    <g font-family="Arial, sans-serif" font-size="18" fill="#1b2340">
+      <text x="110" y="290" font-weight="700">Modelos</text>
+      <text x="110" y="335" font-weight="700">Elementos</text>
+      <text x="110" y="380" font-weight="700">Texto</text>
+      <text x="110" y="425" font-weight="700">Uploads</text>
+      <text x="110" y="470" font-weight="700">Fundo</text>
+    </g>
+    <rect x="100" y="500" width="260" height="80" rx="10" fill="#eef1f7"/>
+    <text x="120" y="532" fill="#4d5a75" font-family="Arial, sans-serif" font-size="15">modelo 1</text>
+    <rect x="100" y="595" width="260" height="80" rx="10" fill="#eef1f7"/>
+    <text x="120" y="627" fill="#4d5a75" font-family="Arial, sans-serif" font-size="15">modelo 2</text>
+    <rect x="100" y="690" width="260" height="80" rx="10" fill="#eef1f7"/>
+    <text x="120" y="722" fill="#4d5a75" font-family="Arial, sans-serif" font-size="15">modelo 3</text>
+
+    <!-- Canvas -->
+    <rect x="420" y="240" width="1060" height="580" fill="#e9edf4"/>
+    <g filter="url(#soft)">
+      <rect x="570" y="285" width="760" height="490" rx="8" fill="#ffffff"/>
+      <rect x="570" y="285" width="760" height="120" rx="8" fill="#2f9e6b"/>
+      <text x="620" y="340" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="700">MEU PROJETO</text>
+      <text x="620" y="382" fill="#d8ffe9" font-family="Arial, sans-serif" font-size="22">um cartaz que explica uma ideia</text>
+      <circle cx="1020" cy="470" r="90" fill="#ffd166"/>
+      <path d="M960 500 q60 -80 120 0" fill="none" stroke="#7a4b00" stroke-width="10" stroke-linecap="round"/>
+      <rect x="620" y="560" width="440" height="16" rx="8" fill="#c9d6e5"/>
+      <rect x="620" y="600" width="380" height="16" rx="8" fill="#c9d6e5"/>
+      <rect x="620" y="640" width="410" height="16" rx="8" fill="#c9d6e5"/>
+      <rect x="620" y="700" width="180" height="46" rx="23" fill="#7b61ff"/>
+      <text x="710" y="730" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="700">BAIXAR PNG</text>
+    </g>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <rect x="110" y="820" width="300" height="52" rx="26" fill="#0b4d6b" stroke="#5fd0f5" stroke-width="3"/>
+    <text x="260" y="854" text-anchor="middle" fill="#d8f7ff">ESCOLHA O MODELO</text>
+    <rect x="470" y="820" width="300" height="52" rx="26" fill="#0b4d6b" stroke="#5fd0f5" stroke-width="3"/>
+    <text x="620" y="854" text-anchor="middle" fill="#d8f7ff">EDITE NO CANVAS</text>
+    <rect x="830" y="820" width="300" height="52" rx="26" fill="#0b4d6b" stroke="#5fd0f5" stroke-width="3"/>
+    <text x="980" y="854" text-anchor="middle" fill="#d8f7ff">BAIXE EM PNG</text>
+    <rect x="1190" y="820" width="300" height="52" rx="26" fill="#0b4d6b" stroke="#5fd0f5" stroke-width="3"/>
+    <text x="1340" y="854" text-anchor="middle" fill="#d8f7ff">COMPARTILHE</text>
+  </g>
+</svg>

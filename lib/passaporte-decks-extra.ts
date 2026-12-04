@@ -110,6 +110,30 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
       { id: 'p6a3-06', tier: 3, text: "Sem meta, o obstáculo vira…", options: ["Diversão","Castigo","Prêmio","História"], correctIndex: 1, explanation: "A meta dá sentido ao desafio." },
     ],
   },
+  'ib-ppt-3': {
+    id: 'ib-ppt-3',
+    title: "Canva I — o cartaz do meu projeto",
+    questions: [
+      { id: 'ppt3-01', tier: 1, text: "What is a template?", options: ["A ready-made design", "A downloaded font", "A type of image", "A password"], correctIndex: 0, explanation: "A template is a starting design you customize.", textPt: "O que é um modelo?", optionsPt: ["Um design pronto", "Uma fonte baixada", "Um tipo de imagem", "Uma senha"] },
+      { id: 'ppt3-02', tier: 1, text: "Where do your own images appear?", options: ["Models", "Text", "Uploads", "Share"], correctIndex: 2, explanation: "Uploads holds the files you send.", textPt: "Onde ficam as suas imagens?", optionsPt: ["Modelos", "Texto", "Uploads", "Compartilhar"] },
+      { id: 'ppt3-03', tier: 2, text: "Which tab adds shapes and icons?", options: ["Uploads", "Elements", "Text", "Background"], correctIndex: 1, explanation: "Elements has shapes, icons and lines.", textPt: "Qual aba adiciona formas e ícones?", optionsPt: ["Uploads", "Elementos", "Texto", "Fundo"] },
+      { id: 'ppt3-04', tier: 2, text: "How do you save the poster as an image?", options: ["File > Print", "Edit > Copy", "View > Zoom", "Share > Download > PNG"], correctIndex: 3, explanation: "Share > Download exports the design.", textPt: "Como salvar o cartaz como imagem?", optionsPt: ["Arquivo > Imprimir", "Editar > Copiar", "Ver > Zoom", "Compartilhar > Baixar > PNG"] },
+      { id: 'ppt3-05', tier: 3, text: "What makes a poster readable from far?", options: ["Large title and few words", "Small text everywhere", "Many stickers", "A dark photo"], correctIndex: 0, explanation: "Hierarchy and contrast help reading.", textPt: "O que deixa um cartaz legível de longe?", optionsPt: ["Título grande e poucas palavras", "Texto pequeno em tudo", "Muitos adesivos", "Uma foto escura"] },
+      { id: 'ppt3-06', tier: 3, text: "What should you do before saying it is done?", options: ["Delete the design", "Add more elements", "Open the downloaded file and check", "Change the password"], correctIndex: 2, explanation: "Always check the exported file.", textPt: "O que fazer antes de dizer que terminou?", optionsPt: ["Apagar o design", "Adicionar mais elementos", "Abrir o arquivo baixado e conferir", "Mudar a senha"] },
+    ],
+  },
+  'ib-ppt-4': {
+    id: 'ib-ppt-4',
+    title: "Canva II — thumbnail do meu vídeo",
+    questions: [
+      { id: 'ppt4-01', tier: 1, text: "What size is a YouTube thumbnail?", options: ["1920 × 1080", "1280 × 720", "1080 × 1080", "800 × 600"], correctIndex: 1, explanation: "The standard thumbnail is 1280 × 720.", textPt: "Qual é o tamanho de uma thumbnail do YouTube?", optionsPt: ["1920 × 1080", "1280 × 720", "1080 × 1080", "800 × 600"] },
+      { id: 'ppt4-02', tier: 1, text: "What is the aspect ratio?", options: ["1:1", "4:3", "16:9", "9:16"], correctIndex: 2, explanation: "16:9 is the widescreen format.", textPt: "Qual é a proporção?", optionsPt: ["1:1", "4:3", "16:9", "9:16"] },
+      { id: 'ppt4-03', tier: 2, text: "How many words should the title have?", options: ["3 to 5", "10 to 12", "One paragraph", "20"], correctIndex: 0, explanation: "Few words are read fast on a phone.", textPt: "Quantas palavras o título deve ter?", optionsPt: ["3 a 5", "10 a 12", "Um parágrafo", "20"] },
+      { id: 'ppt4-04', tier: 2, text: "What creates contrast?", options: ["Gray text on gray", "Light text on dark background", "Tiny text", "Many colors"], correctIndex: 1, explanation: "Contrast separates text from the background.", textPt: "O que cria contraste?", optionsPt: ["Texto cinza em fundo cinza", "Texto claro em fundo escuro", "Texto minúsculo", "Muitas cores"] },
+      { id: 'ppt4-05', tier: 3, text: "What is the focus of a thumbnail?", options: ["Ten small icons", "A long text", "One main image or face", "A logo only"], correctIndex: 2, explanation: "One focus is read before the rest.", textPt: "Qual é o foco de uma thumbnail?", optionsPt: ["Dez ícones pequenos", "Um texto longo", "Uma imagem ou rosto principal", "Só um logo"] },
+      { id: 'ppt4-06', tier: 3, text: "What should you check after downloading?", options: ["Print it in A3", "Change the title again", "Delete the PNG", "Read it small, like on a phone"], correctIndex: 3, explanation: "The thumbnail is seen small on screen.", textPt: "O que conferir depois de baixar?", optionsPt: ["Imprimir em A3", "Mudar o título de novo", "Apagar o PNG", "Ler pequeno, como no celular"] },
+    ],
+  },
   'pse-a3': {
     id: 'pse-a3',
     title: "PSE Coding 2 · Aula 3 — Show do Lixo (Scratch)",

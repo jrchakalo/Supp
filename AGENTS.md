@@ -76,6 +76,9 @@ Migração/seeds: `node scripts/<script>.mjs` (sempre dry-run primeiro).
 - **Cursor do mouse sempre visível**; o caret de digitação aparece apenas em `input`, `textarea`,
   `select` e `[contenteditable]`. Não esconder o ponteiro em slides/jogos. Cliques fora de campos
   devem tirar o foco de inputs antigos.
+- **Frase do professor não vira slide**: não transcrever instruções, correções ou feedbacks em
+  `title`, `subtitle`, `bullets`, `lines`, `head`, `rows` ou `options`. O telão mostra conteúdo do
+  aluno; a instrução fica em `do`, `talk` ou `teacherNote`.
 - Slides em 16:9 com unidades `cqw`; prévia do professor = TV.
 - Textos longos na colinha (minimizável), nunca na TV.
 - `teacherNote` nunca vai para a TV.
