@@ -112,7 +112,7 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'pse-a3': {
     id: 'pse-a3',
-    title: "PSE Coding 2 · Aula extra 3 — Show do Lixo (Scratch)",
+    title: "PSE Coding 2 · Aula 3 — Show do Lixo (Scratch)",
     questions: [
       { id: 'psea3-01', tier: 1, text: "O bloco “pergunte … e espere” faz o jogo…", options: ["Continuar sem esperar", "Parar até o jogador responder", "Trocar de cenário", "Somar pontos sozinho"], correctIndex: 1, explanation: "O jogo espera a resposta antes de seguir." },
       { id: 'psea3-02', tier: 1, text: "O bloco “resposta” guarda…", options: ["O que o jogador digitou", "O cenário atual", "O som do jogo", "O nome do ator"], correctIndex: 0, explanation: "Resposta é o sensor com o texto digitado." },
@@ -124,19 +124,19 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'pse-a4': {
     id: 'pse-a4',
-    title: "PSE Coding 2 · Aula extra 4 — Jokenpô contra o Robô (Scratch)",
+    title: "PSE Coding 2 · Aula 4 — Separe o Lixo (Scratch)",
     questions: [
-      { id: 'psea4-01', tier: 1, text: "O “número aleatório entre 1 e 3” serve para…", options: ["Sortear a jogada do robô", "Somar pontos", "Trocar o cenário", "Tocar um som"], correctIndex: 0, explanation: "O sorteio escolhe pedra, papel ou tesoura." },
-      { id: 'psea4-02', tier: 1, text: "O botão avisa o juiz com o bloco…", options: ["transmita jogar", "diga jogar", "espere jogar", "mude jogar"], correctIndex: 0, explanation: "“Transmita” envia a mensagem para o juiz." },
-      { id: 'psea4-03', tier: 2, text: "Jogador = 1 (pedra) e robô = 3 (tesoura). Quem vence?", options: ["O jogador", "O robô", "Empate", "Ninguém"], correctIndex: 0, explanation: "Pedra vence tesoura." },
-      { id: 'psea4-04', tier: 2, text: "Jogador = 2 (papel) e robô = 1 (pedra). Quem vence?", options: ["O robô", "O jogador", "Empate", "Ninguém"], correctIndex: 1, explanation: "Papel vence pedra." },
-      { id: 'psea4-05', tier: 3, text: "Para somar um ponto do jogador, usamos…", options: ["mova 1 passo", "adicione 1 a pontos jogador", "espere 1 seg", "diga 1"], correctIndex: 1, explanation: "“Adicione 1 a” soma ao placar que já existe." },
-      { id: 'psea4-06', tier: 3, text: "O jogo termina quando…", options: ["Alguém chega a 3 pontos", "O jogador clica uma vez", "O robô sorteia 1", "O cenário muda"], correctIndex: 0, explanation: "A meta é chegar a 3 pontos primeiro." },
+      { id: 'psea4-01', tier: 1, text: "O papel vai em qual lixeira?", options: ["Azul", "Vermelha", "Marrom", "Verde"], correctIndex: 0, explanation: "Papel vai na lixeira azul." },
+      { id: 'psea4-02', tier: 1, text: "O plástico vai em qual lixeira?", options: ["Azul", "Vermelha", "Marrom", "Verde"], correctIndex: 1, explanation: "Plástico vai na lixeira vermelha." },
+      { id: 'psea4-03', tier: 2, text: "O orgânico vai em qual lixeira?", options: ["Azul", "Vermelha", "Marrom", "Verde"], correctIndex: 2, explanation: "Orgânico vai na lixeira marrom." },
+      { id: 'psea4-04', tier: 2, text: "O bloco “espere até que” serve para…", options: ["Repetir 10 vezes", "Esperar uma condição acontecer", "Trocar o cenário", "Tocar um som"], correctIndex: 1, explanation: "Ele segura o item até o jogador clicar." },
+      { id: 'psea4-05', tier: 3, text: "Para sortear o item, usamos…", options: ["mova 10 passos", "número aleatório entre 1 e 3", "diga Olá", "espere 1 seg"], correctIndex: 1, explanation: "O número aleatório escolhe o material da rodada." },
+      { id: 'psea4-06', tier: 3, text: "O placar soma 1 quando…", options: ["O jogador clica em qualquer lixeira", "O jogador acerta a lixeira", "O item aparece", "O cenário muda"], correctIndex: 1, explanation: "Só a lixeira do material certo soma ponto." },
     ],
   },
   'pse-c1-a3': {
     id: 'pse-c1-a3',
-    title: "PSE Coding 1 · Aula extra 3 — Fruta ou salgadinho? (Scratch)",
+    title: "PSE Coding 1 · Aula 3 — Fruta ou salgadinho? (Scratch)",
     questions: [
       { id: 'psec1a3-01', tier: 1, text: "O que é um botão no Scratch?", options: ["Um ator que a gente clica", "Um cenário", "Um som", "Uma variável"], correctIndex: 0, explanation: "O botão é um ator com um script de clique." },
       { id: 'psec1a3-02', tier: 1, text: "O clique em um botão é…", options: ["Um evento", "Um cenário", "Uma fantasia", "Um som"], correctIndex: 0, explanation: "O clique dispara o script." },
@@ -148,7 +148,7 @@ export const EXTRA_DECKS: Record<string, PassaporteDeck> = {
   },
   'pse-c1-a4': {
     id: 'pse-c1-a4',
-    title: "PSE Coding 1 · Aula extra 4 — A rotina que repete (Scratch)",
+    title: "PSE Coding 1 · Aula 4 — A rotina que repete (Scratch)",
     questions: [
       { id: 'psec1a4-01', tier: 1, text: "O bloco “repita 4 vezes” faz…", options: ["Repetir o que está dentro 4 vezes", "Trocar o cenário", "Tocar um som", "Somar pontos"], correctIndex: 0, explanation: "O bloco repete o conteúdo interno." },
       { id: 'psec1a4-02', tier: 1, text: "Para passar para o próximo desenho, usamos…", options: ["próxima fantasia", "mude para o cenário", "diga Olá", "pare todos"], correctIndex: 0, explanation: "“Próxima fantasia” troca o visual do ator." },

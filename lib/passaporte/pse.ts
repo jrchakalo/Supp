@@ -1,7 +1,8 @@
 /**
- * O PSE regular tem Aula 1 e Aula 2. As Aulas 3 e 4 são extras/emergenciais e
- * só entram quando o professor manda; o relatório delas diz "Aula 3" e
- * "Aula 4". Na plataforma, o unit avança sozinho para a próxima unidade.
+ * O PSE regular segue Aula 1 → 2 → 3 → 4. Todas são coringa: podem ser dadas
+ * fora de ordem e não dependem do projeto anterior. Se a turma faltar toda, o
+ * professor pode voltar à Aula 1. Na plataforma, o unit avança sozinho para a
+ * próxima unidade disponível.
  */
 export function pseLessonLabel(contentLesson: number): 1 | 2 | 3 | 4 {
   const lesson = Math.trunc(contentLesson) || 1;
