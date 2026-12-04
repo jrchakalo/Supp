@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="História com duas escolhas: fruta leva ao final bom e salgadinho leva ao final ruim">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2340"/><stop offset="1" stop-color="#155a78"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00101c" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="90" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="56" font-weight="700">FRUTA OU SALGADINHO?</text>
+  <text x="800" y="138" text-anchor="middle" fill="#a9e7ff" font-family="Arial, sans-serif" font-size="26">Duas escolhas, dois finais</text>
+
+  <!-- Start -->
+  <g filter="url(#soft)">
+    <rect x="120" y="230" width="420" height="470" rx="28" fill="#ffffff"/>
+    <text x="330" y="290" text-anchor="middle" fill="#123b4d" font-family="Arial, sans-serif" font-size="28" font-weight="700">A CENA INICIAL</text>
+    <circle cx="330" cy="400" r="72" fill="#ffcf9e"/>
+    <path d="M258 400 q72 -92 144 0 v-24 q-72 -70 -144 0 z" fill="#2a1b4a"/>
+    <circle cx="305" cy="392" r="8" fill="#2a1b4a"/><circle cx="355" cy="392" r="8" fill="#2a1b4a"/>
+    <path d="M305 428 q25 20 50 0" fill="none" stroke="#2a1b4a" stroke-width="7" stroke-linecap="round"/>
+    <rect x="255" y="490" width="150" height="120" rx="26" fill="#ff6b6b"/>
+    <text x="330" y="565" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="700">estou com fome!</text>
+    <rect x="170" y="630" width="140" height="52" rx="26" fill="#d9f5e5"/>
+    <text x="240" y="664" text-anchor="middle" fill="#0c6b43" font-family="Arial, sans-serif" font-size="22" font-weight="700">FRUTA</text>
+    <rect x="350" y="630" width="170" height="52" rx="26" fill="#ffe0e6"/>
+    <text x="435" y="664" text-anchor="middle" fill="#9b1c37" font-family="Arial, sans-serif" font-size="22" font-weight="700">SALGADINHO</text>
+  </g>
+
+  <!-- Branch arrows -->
+  <g stroke="#5fd0f5" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M550 380 C650 320 690 300 760 300"/>
+    <path d="M550 560 C650 620 690 640 760 640"/>
+  </g>
+  <g fill="#5fd0f5">
+    <path d="M770 300 l-24 -14 v28 z"/><path d="M770 640 l-24 -14 v28 z"/>
+  </g>
+
+  <!-- Good ending -->
+  <g filter="url(#soft)">
+    <rect x="790" y="210" width="690" height="210" rx="28" fill="#d9f5e5" stroke="#2f9e6b" stroke-width="6"/>
+    <text x="830" y="270" fill="#0c6b43" font-family="Arial, sans-serif" font-size="30" font-weight="700">FINAL BOM</text>
+    <text x="830" y="325" fill="#123b4d" font-family="Arial, sans-serif" font-size="26">A fruta deu energia!</text>
+    <text x="830" y="375" fill="#4d6b5c" font-family="Arial, sans-serif" font-size="22">O personagem brinca e se sente bem.</text>
+    <circle cx="1390" cy="315" r="58" fill="#ffd166"/>
+    <path d="M1362 315 l20 20 l38 -42" fill="none" stroke="#7a4b00" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bad ending -->
+  <g filter="url(#soft)">
+    <rect x="790" y="500" width="690" height="210" rx="28" fill="#ffe0e6" stroke="#b23b2a" stroke-width="6"/>
+    <text x="830" y="560" fill="#9b1c37" font-family="Arial, sans-serif" font-size="30" font-weight="700">FINAL RUIM</text>
+    <text x="830" y="615" fill="#123b4d" font-family="Arial, sans-serif" font-size="26">O salgadinho deu sono.</text>
+    <text x="830" y="665" fill="#6b4d52" font-family="Arial, sans-serif" font-size="22">O personagem fica sem energia para brincar.</text>
+    <circle cx="1390" cy="605" r="58" fill="#ff9db1"/>
+    <path d="M1365 580 l50 50 M1415 580 l-50 50" stroke="#7a1c2e" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <text x="800" y="820" text-anchor="middle" fill="#a9e7ff" font-family="Arial, sans-serif" font-size="24">Cada botão troca o cenário e mostra um final diferente.</text>
+  <text x="800" y="860" text-anchor="middle" fill="#a9e7ff" font-family="Arial, sans-serif" font-size="24">O clique é o evento; mudar o cenário é a ação.</text>
+</svg>

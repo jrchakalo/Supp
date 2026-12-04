@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Tela do Jokenpô contra o Robô: botões de pedra, papel e tesoura, robô e placar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071a2f"/>
+      <stop offset="1" stop-color="#123b4d"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00101c" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <text x="800" y="95" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="58" font-weight="700">JOKENPÔ CONTRA O ROBÔ</text>
+  <text x="800" y="142" text-anchor="middle" fill="#9fdcff" font-family="Arial, sans-serif" font-size="26">Quem chegar a 3 pontos vence</text>
+
+  <!-- Robot -->
+  <g filter="url(#soft)">
+    <rect x="620" y="190" width="360" height="260" rx="40" fill="#c9d6e5"/>
+    <rect x="665" y="235" width="270" height="120" rx="24" fill="#1b3a57"/>
+    <circle cx="740" cy="292" r="18" fill="#5fd0f5"/>
+    <circle cx="860" cy="292" r="18" fill="#5fd0f5"/>
+    <path d="M760 330 q40 24 80 0" fill="none" stroke="#5fd0f5" stroke-width="8" stroke-linecap="round"/>
+    <rect x="700" y="380" width="200" height="34" rx="17" fill="#8799ad"/>
+    <circle cx="620" cy="320" r="34" fill="#8799ad"/>
+    <circle cx="980" cy="320" r="34" fill="#8799ad"/>
+    <rect x="760" y="450" width="80" height="50" fill="#8799ad"/>
+  </g>
+  <text x="800" y="545" text-anchor="middle" fill="#d8e6ff" font-family="Arial, sans-serif" font-size="26" font-weight="700">ROBÔ</text>
+
+  <!-- Score -->
+  <g filter="url(#soft)">
+    <rect x="90" y="200" width="330" height="230" rx="28" fill="#ffffff"/>
+    <text x="120" y="250" fill="#54707c" font-family="Arial, sans-serif" font-size="24" font-weight="700">VOCÊ</text>
+    <text x="120" y="340" fill="#0e6b8f" font-family="Arial, sans-serif" font-size="86" font-weight="700">2</text>
+    <text x="120" y="392" fill="#54707c" font-family="Arial, sans-serif" font-size="22">pontos</text>
+
+    <rect x="1180" y="200" width="330" height="230" rx="28" fill="#ffffff"/>
+    <text x="1210" y="250" fill="#54707c" font-family="Arial, sans-serif" font-size="24" font-weight="700">ROBÔ</text>
+    <text x="1210" y="340" fill="#b23b2a" font-family="Arial, sans-serif" font-size="86" font-weight="700">1</text>
+    <text x="1210" y="392" fill="#54707c" font-family="Arial, sans-serif" font-size="22">pontos</text>
+  </g>
+
+  <!-- Buttons -->
+  <g filter="url(#soft)" font-family="Arial, sans-serif" font-weight="700">
+    <rect x="220" y="560" width="340" height="250" rx="30" fill="#ffffff" stroke="#5fd0f5" stroke-width="5"/>
+    <text x="390" y="625" text-anchor="middle" fill="#123b4d" font-size="30">PEDRA</text>
+    <path d="M320 720 q70 -80 140 0 q-20 50 -70 50 q-50 0 -70 -50 z" fill="#8d99ae"/>
+    <text x="390" y="785" text-anchor="middle" fill="#54707c" font-size="22">clique = 1</text>
+
+    <rect x="630" y="560" width="340" height="250" rx="30" fill="#ffffff" stroke="#5fd0f5" stroke-width="5"/>
+    <text x="800" y="625" text-anchor="middle" fill="#123b4d" font-size="30">PAPEL</text>
+    <rect x="725" y="670" width="150" height="100" rx="6" fill="#f4f1de" stroke="#c9c2a8" stroke-width="4"/>
+    <path d="M750 695 H850 M750 720 H850 M750 745 H820" stroke="#b9b09a" stroke-width="6"/>
+    <text x="800" y="785" text-anchor="middle" fill="#54707c" font-size="22">clique = 2</text>
+
+    <rect x="1040" y="560" width="340" height="250" rx="30" fill="#ffffff" stroke="#5fd0f5" stroke-width="5"/>
+    <text x="1210" y="625" text-anchor="middle" fill="#123b4d" font-size="30">TESOURA</text>
+    <g stroke="#4d4d63" stroke-width="12" stroke-linecap="round">
+      <path d="M1150 760 L1240 675"/><path d="M1270 760 L1180 675"/>
+    </g>
+    <circle cx="1145" cy="768" r="16" fill="none" stroke="#4d4d63" stroke-width="8"/>
+    <circle cx="1275" cy="768" r="16" fill="none" stroke="#4d4d63" stroke-width="8"/>
+    <text x="1210" y="800" text-anchor="middle" fill="#54707c" font-size="22">clique = 3</text>
+  </g>
+
+  <text x="800" y="865" text-anchor="middle" fill="#9fdcff" font-family="Arial, sans-serif" font-size="23">O botão avisa o juiz; o juiz sorteia, compara e pontua.</text>
+</svg>
