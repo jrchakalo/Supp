@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de um sanduíche com pão, alface, queijo e presunto">
+  <rect width="1280" height="720" fill="#fdf4e6"/>
+  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#eccfa1" stroke-width="4"/>
+  <ellipse cx="640" cy="596" rx="350" ry="42" fill="#f2e3c8"/>
+
+  <!-- bottom bread -->
+  <path d="M330 436h620v70a28 28 0 0 1-28 28H358a28 28 0 0 1-28-28z" fill="#f0c473" stroke="#c99a4e" stroke-width="8"/>
+  <!-- cheese -->
+  <path d="M330 396h620v44H330z" fill="#f7c948" stroke="#d9a92c" stroke-width="6"/>
+  <path d="M350 440c10 26 32 26 42 0M470 440c10 26 32 26 42 0M590 440c10 26 32 26 42 0M710 440c10 26 32 26 42 0M830 440c10 26 32 26 42 0" fill="#f7c948" stroke="#d9a92c" stroke-width="6"/>
+  <!-- ham -->
+  <path d="M336 352h608v46H336z" fill="#f2a6a0" stroke="#d07b74" stroke-width="6"/>
+  <!-- lettuce -->
+  <path d="M330 330h620v26c-24 18-46-12-70 6-26 20-48-14-74 4-26 18-48-16-74 2-26 18-50-14-76 4-24 16-46-14-70 2-22 14-40-6-56-2-16 4-24-12-24-20z" fill="#5fbf6a" stroke="#3f9e4c" stroke-width="6"/>
+  <!-- top bread -->
+  <path d="M322 336v-40c0-62 54-112 120-112h396c66 0 120 50 120 112v40z" fill="#f0c473" stroke="#c99a4e" stroke-width="8"/>
+  <path d="M356 288c30-44 78-70 130-70h308c52 0 100 26 130 70" fill="none" stroke="#d9ab63" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#e8c47a">
+    <circle cx="470" cy="268" r="10"/>
+    <circle cx="560" cy="242" r="10"/>
+    <circle cx="660" cy="238" r="10"/>
+    <circle cx="760" cy="252" r="10"/>
+    <circle cx="846" cy="286" r="10"/>
+  </g>
+  <!-- toothpick -->
+  <path d="M760 132v120" stroke="#b98a1d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="760" cy="122" r="18" fill="#e4572e" stroke="#a33a1f" stroke-width="4"/>
+</svg>

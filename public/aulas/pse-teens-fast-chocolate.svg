@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de uma barra de chocolate com quadrados">
+  <rect width="1280" height="720" fill="#f7eefb"/>
+  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#dcc0ea" stroke-width="4"/>
+  <ellipse cx="640" cy="620" rx="300" ry="26" fill="#eadcf1"/>
+  <g>
+    <rect x="400" y="150" width="480" height="440" rx="18" fill="#5a3318"/>
+    <g fill="#7b4a24">
+      <rect x="418" y="168" width="210" height="128" rx="10"/>
+      <rect x="652" y="168" width="210" height="128" rx="10"/>
+      <rect x="418" y="312" width="210" height="128" rx="10"/>
+      <rect x="652" y="312" width="210" height="128" rx="10"/>
+      <rect x="418" y="456" width="210" height="118" rx="10"/>
+      <rect x="652" y="456" width="210" height="118" rx="10"/>
+    </g>
+    <g fill="#9a6435">
+      <rect x="430" y="180" width="186" height="100" rx="6"/>
+      <rect x="664" y="180" width="186" height="100" rx="6"/>
+      <rect x="430" y="324" width="186" height="100" rx="6"/>
+      <rect x="664" y="324" width="186" height="100" rx="6"/>
+      <rect x="430" y="468" width="186" height="90" rx="6"/>
+      <rect x="664" y="468" width="186" height="90" rx="6"/>
+    </g>
+  </g>
+</svg>

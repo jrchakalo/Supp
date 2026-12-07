@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de uma televisão ligada">
+  <rect width="1280" height="720" fill="#eef2fb"/>
+  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#c3d0ea" stroke-width="4"/>
+  <rect x="250" y="140" width="780" height="450" rx="26" fill="#1f2937"/>
+  <rect x="286" y="174" width="708" height="360" rx="12" fill="#bfe3ff"/>
+  <path d="M540 270l180 84-180 84z" fill="#ffffff" opacity="0.9"/>
+  <circle cx="930" cy="196" r="10" fill="#4cd97b"/>
+  <rect x="600" y="590" width="80" height="46" fill="#3b4657"/>
+  <rect x="470" y="626" width="340" height="22" rx="11" fill="#3b4657"/>
+  <g stroke="#93a5bd" stroke-width="5" stroke-linecap="round">
+    <path d="M320 300h90M320 340h140M320 380h70"/>
+  </g>
+</svg>

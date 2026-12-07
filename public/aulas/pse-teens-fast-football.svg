@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de uma bola de futebol">
+  <defs>
+    <clipPath id="ball"><circle cx="640" cy="360" r="200"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="#eaf6ee"/>
+  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#bfe3cc" stroke-width="4"/>
+  <g clip-path="url(#ball)">
+    <circle cx="640" cy="360" r="200" fill="#ffffff"/>
+    <g fill="#1f2937">
+      <path d="M640 270L707 320L681 398L599 398L573 320Z"/>
+      <path d="M640 142L700 186L677 256L603 256L580 186Z"/>
+      <path d="M798 322L858 366L835 436L761 436L738 366Z"/>
+      <path d="M708 552L768 596L745 666L671 666L648 596Z"/>
+      <path d="M482 552L542 596L519 666L445 666L422 596Z"/>
+      <path d="M392 322L452 366L429 436L355 436L332 366Z"/>
+      <path d="M482 142L542 186L519 256L445 256L422 186Z"/>
+    </g>
+    <g stroke="#1f2937" stroke-width="6" fill="none">
+      <path d="M707 320L761 436M573 320L519 256"/>
+    </g>
+  </g>
+  <circle cx="640" cy="360" r="200" fill="none" stroke="#1f2937" stroke-width="10"/>
+  <ellipse cx="640" cy="592" rx="150" ry="18" fill="#cfe8d8"/>
+</svg>

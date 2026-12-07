@@ -79,7 +79,6 @@ test('Scratch code slides use only real PT-BR blocks', () => {
     /mude o tamanho em/i,
     /mude o efeito .* em /i,
     /espere \S+ segundos/i,
-    /\bjuntar\b/i,
   ];
   for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.json'))) {
     const lesson = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
