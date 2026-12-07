@@ -152,3 +152,24 @@ Migração/seeds: `node scripts/<script>.mjs` (sempre dry-run primeiro).
 - `01-SPEC-PRODUTO.md`, `02-ARQUITETURA-E-DADOS.md`
 - `03-PLANO-E-BACKLOG.md`, `04-PROTOCOLO-IA.md`
 - Preferências vivas: `projetos-pasaporte/PREFERENCIAS-PROFESSOR.md`
+
+## 14. Memória por trilha (obrigatória)
+
+Antes de criar, editar ou avaliar aula, leia **nesta ordem**:
+
+1. `projetos-pasaporte/memoria/00-UNIVERSAL.md` — preferências compartilhadas.
+2. O arquivo da trilha:
+   - Info Bilíngue → `memoria/01-INFO-BILINGUE.md`
+   - Coding 2 → `memoria/02-CODING-2.md`
+   - Coding 1 → `memoria/03-CODING-1.md`
+   - PSE → `memoria/04-PSE.md`
+3. `projetos-pasaporte/memoria/06-AGENDA-E-TURMAS.md` — turmas, última e próxima.
+4. `projetos-pasaporte/memoria/05-CATALOGO-GERAL.md` — versões, status, decks.
+5. `projetos-pasaporte/memoria/07-DECISOES.md` — por que o mapa está assim (decisões estruturais).
+
+- Se a conversa não disser a trilha, **pergunte** antes de criar/editar.
+- Depois de cada aula criada/editada, atualize a memória da trilha e rode
+  `node projetos-pasaporte/scripts/catalog-lessons.mjs`.
+- Depois de feedback, siga `memoria/00-UNIVERSAL.md` §10 e a skill `aulas-feedback`.
+- A memória é a fonte **atual**; `docs/03`, `docs/04` e `docs/06` antigos são históricos. Onde
+  contradizerem, vale a memória (decisão mais recente).
