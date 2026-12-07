@@ -151,7 +151,7 @@ Migração/seeds: `node scripts/<script>.mjs` (sempre dry-run primeiro).
 - `projetos-pasaporte/docs/planejamento-2026-11/00-INDICE.md`
 - `01-SPEC-PRODUTO.md`, `02-ARQUITETURA-E-DADOS.md`
 - `03-PLANO-E-BACKLOG.md`, `04-PROTOCOLO-IA.md`
-- Preferências vivas: `projetos-pasaporte/PREFERENCIAS-PROFESSOR.md`
+- Preferências vivas: `projetos-pasaporte/memoria/` (log completo em `PREFERENCIAS-PROFESSOR.md`)
 
 ## 14. Memória por trilha (obrigatória)
 
