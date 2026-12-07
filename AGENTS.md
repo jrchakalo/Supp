@@ -168,6 +168,8 @@ Antes de criar, editar ou avaliar aula, leia **nesta ordem**:
 5. `projetos-pasaporte/memoria/07-DECISOES.md` — por que o mapa está assim (decisões estruturais).
 
 - Se a conversa não disser a trilha, **pergunte** antes de criar/editar.
+- **Antes de decidir a próxima aula, leia os class reports da turma na plataforma** (não só o grid de
+  ocorrências; o título/snapshot pode estar errado, como em C2-07 02/12).
 - Depois de cada aula criada/editada, atualize a memória da trilha e rode
   `node projetos-pasaporte/scripts/catalog-lessons.mjs`.
 - Depois de feedback, siga `memoria/00-UNIVERSAL.md` §10 e a skill `aulas-feedback`.
