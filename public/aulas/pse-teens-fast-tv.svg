@@ -1,13 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de uma televisão ligada">
-  <rect width="1280" height="720" fill="#eef2fb"/>
-  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#c3d0ea" stroke-width="4"/>
-  <rect x="250" y="140" width="780" height="450" rx="26" fill="#1f2937"/>
-  <rect x="286" y="174" width="708" height="360" rx="12" fill="#bfe3ff"/>
-  <path d="M540 270l180 84-180 84z" fill="#ffffff" opacity="0.9"/>
-  <circle cx="930" cy="196" r="10" fill="#4cd97b"/>
-  <rect x="600" y="590" width="80" height="46" fill="#3b4657"/>
-  <rect x="470" y="626" width="340" height="22" rx="11" fill="#3b4657"/>
-  <g stroke="#93a5bd" stroke-width="5" stroke-linecap="round">
-    <path d="M320 300h90M320 340h140M320 380h70"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Televisão ligada sobre um móvel na sala">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f8fc"/>
+      <stop offset="1" stop-color="#dfe7f1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="56%">
+      <stop offset="0" stop-color="#bfe2ff" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#bfe2ff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#bfe2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9dccb"/>
+      <stop offset="1" stop-color="#dccbb6"/>
+    </linearGradient>
+    <linearGradient id="cabTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ab74"/>
+      <stop offset="1" stop-color="#c2925c"/>
+    </linearGradient>
+    <linearGradient id="cabFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8875a"/>
+      <stop offset="1" stop-color="#a1764c"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3542"/>
+      <stop offset="1" stop-color="#181e27"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fa8e8"/>
+      <stop offset="0.55" stop-color="#9ed3f4"/>
+      <stop offset="1" stop-color="#dff0fb"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screen">
+      <rect x="380" y="86" width="840" height="472" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <rect y="782" width="1600" height="118" fill="url(#floor)"/>
+  <g stroke="#cbb79f" stroke-width="3" opacity="0.5">
+    <path d="M0,826H1600"/>
+    <path d="M0,868H1600"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- cabinet -->
+  <ellipse cx="800" cy="812" rx="540" ry="26" fill="#3d2f1f" opacity="0.18"/>
+  <rect x="286" y="636" width="1028" height="176" rx="10" fill="url(#cabFront)"/>
+  <rect x="286" y="624" width="1028" height="22" rx="9" fill="url(#cabTop)"/>
+  <g fill="#a87a4f">
+    <rect x="316" y="660" width="452" height="126" rx="6"/>
+    <rect x="832" y="660" width="452" height="126" rx="6"/>
+  </g>
+  <g fill="#8e6640">
+    <rect x="762" y="712" width="10" height="26" rx="5"/>
+    <rect x="828" y="712" width="10" height="26" rx="5"/>
+  </g>
+  <g fill="#7d5836">
+    <rect x="330" y="812" width="26" height="26" rx="6"/>
+    <rect x="1244" y="812" width="26" height="26" rx="6"/>
+  </g>
+
+  <!-- tv body -->
+  <rect x="352" y="58" width="896" height="560" rx="22" fill="url(#bezel)"/>
+  <rect x="380" y="86" width="840" height="472" rx="6" fill="#0d1218"/>
+
+  <g clip-path="url(#screen)">
+    <rect x="380" y="86" width="840" height="472" fill="url(#sky)"/>
+    <circle cx="1046" cy="196" r="86" fill="url(#sunGlow)"/>
+    <circle cx="1046" cy="196" r="50" fill="#ffe08a"/>
+    <path d="M380 420l150-118 132 96 118-84 180 128 260-96v212H380z" fill="#4f9d78"/>
+    <path d="M380 452l150-118 132 96 118-84 180 128 260-96v180H380z" fill="#3f8064"/>
+    <path d="M380 512l190-64 170 52 160-40 180 56 140-30v72H380z" fill="#2f6a52"/>
+    <path d="M380 86h840v40H380z" fill="#ffffff" opacity="0.14"/>
+    <path d="M380 86h360L380 300z" fill="#ffffff" opacity="0.08"/>
+  </g>
+
+  <rect x="352" y="58" width="896" height="560" rx="22" fill="none" stroke="#0f141b" stroke-width="4" opacity="0.5"/>
+  <circle cx="800" cy="588" r="9" fill="#4be08a"/>
+  <rect x="740" y="582" width="40" height="4" rx="2" fill="#39434f"/>
+
+  <!-- remote on the cabinet -->
+  <g transform="rotate(-9 1180 700)">
+    <rect x="1160" y="656" width="34" height="94" rx="12" fill="#333c49"/>
+    <circle cx="1177" cy="678" r="6" fill="#8b98a8"/>
+    <rect x="1168" y="692" width="18" height="5" rx="2.5" fill="#8b98a8"/>
+    <rect x="1168" y="704" width="18" height="5" rx="2.5" fill="#8b98a8"/>
+    <rect x="1168" y="716" width="18" height="5" rx="2.5" fill="#8b98a8"/>
   </g>
 </svg>

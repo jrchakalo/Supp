@@ -1,24 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Imagem de uma bola de futebol">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Jogo de futebol: bola no campo, com trave e rede ao fundo">
   <defs>
-    <clipPath id="ball"><circle cx="640" cy="360" r="200"/></clipPath>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8b42"/>
+      <stop offset="0.4" stop-color="#43a451"/>
+      <stop offset="1" stop-color="#368440"/>
+    </linearGradient>
+    <radialGradient id="fieldGlow" cx="50%" cy="70%" r="60%">
+      <stop offset="0" stop-color="#7ecf86" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#7ecf86" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="72%">
+      <stop offset="0.62" stop-color="#0b2a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b2a14" stop-opacity="0.3"/>
+    </radialGradient>
+    <radialGradient id="ballShade" cx="36%" cy="26%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.46" stop-color="#f6f9fc"/>
+      <stop offset="0.8" stop-color="#dae4ee"/>
+      <stop offset="1" stop-color="#b6c5d4"/>
+    </radialGradient>
+    <radialGradient id="ballLight" cx="32%" cy="24%" r="44%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="postShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d8e2ec"/>
+    </linearGradient>
+    <clipPath id="ballClip"><circle cx="800" cy="616" r="170"/></clipPath>
+    <clipPath id="goalMouth">
+      <rect x="468" y="226" width="664" height="226"/>
+    </clipPath>
   </defs>
-  <rect width="1280" height="720" fill="#eaf6ee"/>
-  <rect x="24" y="24" width="1232" height="672" rx="24" fill="#ffffff" stroke="#bfe3cc" stroke-width="4"/>
-  <g clip-path="url(#ball)">
-    <circle cx="640" cy="360" r="200" fill="#ffffff"/>
-    <g fill="#1f2937">
-      <path d="M640 270L707 320L681 398L599 398L573 320Z"/>
-      <path d="M640 142L700 186L677 256L603 256L580 186Z"/>
-      <path d="M798 322L858 366L835 436L761 436L738 366Z"/>
-      <path d="M708 552L768 596L745 666L671 666L648 596Z"/>
-      <path d="M482 552L542 596L519 666L445 666L422 596Z"/>
-      <path d="M392 322L452 366L429 436L355 436L332 366Z"/>
-      <path d="M482 142L542 186L519 256L445 256L422 186Z"/>
-    </g>
-    <g stroke="#1f2937" stroke-width="6" fill="none">
-      <path d="M707 320L761 436M573 320L519 256"/>
+
+  <rect width="1600" height="900" fill="url(#grass)"/>
+  <rect x="0" y="34" width="1600" height="70" fill="#ffffff" opacity="0.05"/><rect x="0" y="190" width="1600" height="102" fill="#ffffff" opacity="0.05"/><rect x="0" y="410" width="1600" height="134" fill="#ffffff" opacity="0.05"/><rect x="0" y="694" width="1600" height="166" fill="#ffffff" opacity="0.05"/>
+  <rect width="1600" height="900" fill="url(#fieldGlow)"/>
+
+  <g stroke="#ffffff" stroke-width="6" fill="none" opacity="0.52" stroke-linecap="round">
+    <path d="M0,452H1600"/>
+    <path d="M336,452V568H1264V452"/>
+    <path d="M344,452L150,900"/>
+    <path d="M1256,452L1450,900"/>
+  </g>
+
+  <g clip-path="url(#goalMouth)">
+    <rect x="452" y="210" width="696" height="242" fill="#12502a" opacity="0.26"/>
+    <g stroke="#ffffff" stroke-width="2.4" opacity="0.55">
+      <path d="M476,226V452"/><path d="M504,226V452"/><path d="M532,226V452"/><path d="M560,226V452"/><path d="M588,226V452"/><path d="M616,226V452"/><path d="M644,226V452"/><path d="M672,226V452"/><path d="M700,226V452"/><path d="M728,226V452"/><path d="M756,226V452"/><path d="M784,226V452"/><path d="M812,226V452"/><path d="M840,226V452"/><path d="M868,226V452"/><path d="M896,226V452"/><path d="M924,226V452"/><path d="M952,226V452"/><path d="M980,226V452"/><path d="M1008,226V452"/><path d="M1036,226V452"/><path d="M1064,226V452"/><path d="M1092,226V452"/><path d="M1120,226V452"/><path d="M468,236H1132"/><path d="M468,264H1132"/><path d="M468,292H1132"/><path d="M468,320H1132"/><path d="M468,348H1132"/><path d="M468,376H1132"/><path d="M468,404H1132"/><path d="M468,432H1132"/>
     </g>
   </g>
-  <circle cx="640" cy="360" r="200" fill="none" stroke="#1f2937" stroke-width="10"/>
-  <ellipse cx="640" cy="592" rx="150" ry="18" fill="#cfe8d8"/>
+
+  <g fill="url(#postShade)">
+    <rect x="444" y="210" width="16" height="246" rx="8"/>
+    <rect x="1140" y="210" width="16" height="246" rx="8"/>
+    <rect x="444" y="202" width="712" height="16" rx="8"/>
+  </g>
+
+  <ellipse cx="800" cy="830" rx="237.99999999999997" ry="34" fill="#12351d" opacity="0.13"/>
+  <ellipse cx="800" cy="812" rx="146.2" ry="17" fill="#12351d" opacity="0.17"/>
+  <circle cx="800" cy="616" r="170" fill="url(#ballShade)"/>
+  <g clip-path="url(#ballClip)">
+    <path d="M800,548L864.67,594.99L839.97,671.01L760.03,671.01L735.33,594.99Z M925.9,442.71L946.9,507.33L891.93,547.27L836.96,507.33L857.96,442.71Z M1003.72,682.19L948.75,722.13L893.77,682.19L914.77,617.57L982.72,617.57Z M800,830.2L745.03,790.26L766.03,725.64L833.97,725.64L854.97,790.26Z M596.28,682.19L617.28,617.57L685.23,617.57L706.23,682.19L651.25,722.13Z M674.1,442.71L742.04,442.71L763.04,507.33L708.07,547.27L653.1,507.33Z" fill="#1d2735"/>
+    <g stroke="#1d2735" stroke-width="7.5" stroke-linecap="round" fill="none">
+      <path d="M800,548L800,435.8"/>
+      <path d="M864.67,594.99L971.38,560.32"/>
+      <path d="M839.97,671.01L905.92,761.78"/>
+      <path d="M760.03,671.01L694.08,761.78"/>
+      <path d="M735.33,594.99L628.62,560.32"/>
+    </g>
+    <circle cx="800" cy="616" r="170" fill="url(#ballLight)"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
 </svg>
