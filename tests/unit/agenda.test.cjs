@@ -5,6 +5,7 @@ const calendar = require('../../.test-build/agenda/calendar.js');
 const dashboard = require('../../.test-build/agenda/dashboard.js');
 const holidays = require('../../.test-build/agenda/holidays.js');
 const removed = require('../../.test-build/agenda/removed.js');
+const vacations = require('../../.test-build/agenda/vacations.js');
 const visibility = require('../../.test-build/agenda/visibility.js');
 
 const FRIDAY_OFF = {
@@ -134,6 +135,18 @@ test('removed marker hides the occurrence and preserves its notes', () => {
   assert.equal(parsed.classReport.text, 'relatório salvo');
   assert.equal(parsed.removed.reason, 'prévia');
   assert.equal(typeof parsed.removed.at, 'string');
+});
+
+test('vacation from 20/12/2026 to 17/01/2027 has no classes', () => {
+  assert.equal(vacations.vacationFor('2026-12-20')?.label, 'Férias');
+  assert.equal(vacations.vacationFor('2027-01-17')?.label, 'Férias');
+  assert.equal(vacations.vacationFor('2027-01-18'), undefined);
+
+  assert.equal(calendar.isOffDay('2026-12-19', []), false);
+  assert.equal(calendar.isOffDay('2026-12-20', []), true);
+  assert.equal(calendar.isOffDay('2027-01-05', []), true);
+  assert.equal(calendar.isOffDay('2027-01-17', []), true);
+  assert.equal(calendar.isOffDay('2027-01-18', []), false);
 });
 
 test('stale classless occurrences are hidden only after their day', () => {

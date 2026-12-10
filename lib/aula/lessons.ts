@@ -3,6 +3,7 @@ import { CONTENT_MODEL } from '../flags';
 import { resolveSegments, resolveTitle, resolveTotalMin } from '../content/resolve';
 import { classOccursOn } from '../agenda/calendar';
 import { holidayFor } from '../agenda/holidays';
+import { vacationFor } from '../agenda/vacations';
 import { fetchRemovedOccurrenceIds } from '../agenda/removed';
 
 /**
@@ -153,7 +154,7 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
     const classroom = occurrence.class_id ? classById.get(occurrence.class_id) : undefined;
     if (
       (occurrence.status === 'planned' || occurrence.status === 'unplanned') &&
-      holidayFor(occurrence.date)
+      (holidayFor(occurrence.date) || vacationFor(occurrence.date))
     ) {
       continue;
     }

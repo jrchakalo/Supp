@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminPatch, adminSelect, adminUpsert } from '@/lib/supabase/admin';
 import { isProfessorRequest } from '@/lib/auth/session';
+import { vacationFor } from '@/lib/agenda/vacations';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -73,6 +74,12 @@ export async function POST(request: NextRequest) {
     if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return NextResponse.json({ error: 'Data inválida.' }, { status: 400 });
     }
+    if (date && vacationFor(date)) {
+      return NextResponse.json(
+        { error: 'Período de férias: não há aula nesse dia.' },
+        { status: 409 }
+      );
+    }
 
     const contents = await adminSelect<ContentRow[]>(
       `pp_content?select=id,title,total_min,version&id=eq.${encodeURIComponent(contentId)}&limit=1`
@@ -84,6 +91,12 @@ export async function POST(request: NextRequest) {
 
     if (!classId) {
       const day = todayInSaoPaulo();
+      if (vacationFor(day)) {
+        return NextResponse.json(
+          { error: 'Período de férias: não há aula hoje.' },
+          { status: 409 }
+        );
+      }
       const startTime = timeInSaoPaulo();
       const endTime = addMinutes(startTime, content.total_min ?? 150);
       const startAt = `${day}T${startTime}:00-03:00`;

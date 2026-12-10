@@ -1,6 +1,7 @@
 import type { AgendaData } from './types';
 import { classOccursOn } from './calendar';
 import { holidayFor } from './holidays';
+import { vacationFor } from './vacations';
 import { fetchRemovedOccurrenceIds } from './removed';
 import { isStaleClasslessOccurrence, todayInSaoPaulo } from './visibility';
 
@@ -54,7 +55,7 @@ export async function fetchAgendaData(): Promise<AgendaData> {
   const visible = occurrences.filter((occurrence) => {
     if (removed.has(occurrence.id)) return false;
     if (occurrence.status !== 'planned' && occurrence.status !== 'unplanned') return true;
-    if (holidayFor(occurrence.date)) return false;
+    if (holidayFor(occurrence.date) || vacationFor(occurrence.date)) return false;
     if (isStaleClasslessOccurrence(occurrence.class_id, occurrence.date, today)) return false;
     if (!occurrence.class_id) return true;
     const code = codeById.get(occurrence.class_id);

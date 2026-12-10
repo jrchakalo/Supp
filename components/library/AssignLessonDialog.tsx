@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { CalendarDays, Loader2, X } from 'lucide-react';
 import type { LibraryClass, LibraryContent } from '@/lib/library/data';
+import { vacationFor } from '@/lib/agenda/vacations';
 
 const WEEKDAYS = [
   'Domingo',
@@ -51,6 +52,7 @@ export default function AssignLessonDialog({
   const [saving, setSaving] = useState(false);
 
   const selectedClass = classes.find((row) => row.id === classId);
+  const vacation = vacationFor(date);
   const weekdayMismatch =
     selectedClass && new Date(`${date}T12:00:00`).getDay() !== selectedClass.weekday;
 
@@ -139,9 +141,11 @@ export default function AssignLessonDialog({
           {selectedClass
             ? `${selectedClass.short_code} · ${WEEKDAYS[selectedClass.weekday]} · ${selectedClass.start_time.slice(0, 5)}–${selectedClass.end_time.slice(0, 5)}`
             : 'Escolha uma turma.'}
-          {weekdayMismatch
-            ? ' Essa data não é o dia habitual da turma; será registrada como reposição.'
-            : ''}
+          {vacation
+            ? ` Período de ${vacation.label.toLowerCase()}: não há aula nesse dia.`
+            : weekdayMismatch
+              ? ' Essa data não é o dia habitual da turma; será registrada como reposição.'
+              : ''}
         </p>
 
         {error ? (
@@ -161,7 +165,7 @@ export default function AssignLessonDialog({
           <button
             type="button"
             onClick={() => void submit()}
-            disabled={!classId || !date || saving}
+            disabled={!classId || !date || saving || Boolean(vacation)}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--cta-bg)] px-4 py-2 text-xs font-black uppercase tracking-wide text-[var(--cta-text)] disabled:opacity-50"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
