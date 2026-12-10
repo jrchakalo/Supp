@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.19] — 2026-12-10
+
+### Férias de 20/12/2026 a 17/01/2027
+
+- A agenda, o painel, as aulas e o sync passam a considerar o período de **férias**
+  de **20/12/2026 até 17/01/2027** (inclusive): não há aulas nesses dias.
+- As semanas de férias mostram o rótulo **Férias** no dia e a mensagem
+  “Sem aulas na semana exibida”; ocorrências planejadas no período ficam ocultas.
+- O sync não cria novos horários nesse intervalo.
+- “Dar aula” e “Sem turma” bloqueiam datas de férias com a mensagem
+  “Período de férias: não há aula nesse dia.”
+- Teste unitário cobre 19/12, 20/12, 05/01, 17/01 e 18/01.
+
 ## [1.0.18] — 2026-11-18
 
 ### Remover aula da agenda

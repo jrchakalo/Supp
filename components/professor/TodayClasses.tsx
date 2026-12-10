@@ -7,6 +7,7 @@ import type { AgendaClass, AgendaContent, AgendaOccurrence } from '@/lib/agenda/
 import { STATUS_LABEL } from '@/lib/agenda/types';
 import { formatRange, isoDate } from '@/lib/agenda/calendar';
 import { holidayFor } from '@/lib/agenda/holidays';
+import { vacationFor } from '@/lib/agenda/vacations';
 
 type TodayClassesProps = {
   occurrences: AgendaOccurrence[];
@@ -46,6 +47,7 @@ export default function TodayClasses({
     (a, b) => new Date(a.start_at).getTime() - new Date(b.start_at).getTime()
   );
   const holiday = holidayFor(isoDate(now));
+  const vacation = vacationFor(isoDate(now));
 
   return (
     <section className="rounded-3xl border-2 border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--panel-shadow)]">
@@ -63,9 +65,11 @@ export default function TodayClasses({
 
       {sorted.length === 0 ? (
         <p className="mt-4 rounded-2xl border border-dashed border-[var(--line-soft)] bg-[var(--surface-2)] px-4 py-5 text-sm font-semibold text-[var(--muted)]">
-          {holiday
-            ? `Hoje é ${holiday.optional ? 'ponto facultativo' : 'feriado'}: ${holiday.name}. Aproveite!`
-            : 'Sem aulas hoje. Aproveite a folga!'}
+          {vacation
+            ? `Hoje é ${vacation.label.toLowerCase()}. Aproveite!`
+            : holiday
+              ? `Hoje é ${holiday.optional ? 'ponto facultativo' : 'feriado'}: ${holiday.name}. Aproveite!`
+              : 'Sem aulas hoje. Aproveite a folga!'}
         </p>
       ) : (
         <div className="mt-4 space-y-2">
