@@ -32,9 +32,13 @@ type ClassDbRow = {
 type OccurrenceDbRow = {
   id: string;
   class_id: string | null;
+  content_id?: string | null;
   date: string;
   start_at: string;
+  end_at: string;
   status: string;
+  platform_report_id?: string | null;
+  notes?: string | null;
 };
 
 type CalendarRule = {
@@ -61,6 +65,11 @@ function todayInSaoPaulo(): string {
 
 function weekdayOf(date: string): number {
   return new Date(`${date}T12:00:00-03:00`).getUTCDay();
+}
+
+function reportTitle(classInfo: string): string {
+  const match = classInfo.match(/^(.{1,80}?)(?:\s[-–—:]\s|$)/);
+  return (match?.[1] ?? classInfo).trim().slice(0, 80);
 }
 
 function isOff(date: string, rules: CalendarRule[]): boolean {
@@ -141,10 +150,50 @@ async function runSync(request: NextRequest) {
   const classByPlatform = new Map(dbClasses.map((row) => [row.platform_class_id, row]));
   const classById = new Map(dbClasses.map((row) => [row.id, row]));
 
+  const existingOccurrences = await adminSelect<OccurrenceDbRow[]>(
+    'pp_occurrences?select=id,class_id,content_id,date,start_at,end_at,status,platform_report_id,notes&limit=3000'
+  );
+
   const reportRows: Array<ReportRow & { class_id: string | null }> = snapshot.reports.map(
     (report) => {
       const row = mapReport(report);
-      return { ...row, class_id: classByPlatform.get(row.platform_class_id)?.id ?? null };
+      const classId = classByPlatform.get(row.platform_class_id)?.id ?? null;
+      const classroom = classId ? classById.get(classId) : null;
+      let classDate = row.class_date;
+      let startAt = row.start_at;
+      let endAt = row.end_at;
+      /* Late report filed on a non-class day: the platform uses the filing
+         date as class_date. Attach it to the previous scheduled occurrence
+         (within 7 days) instead of creating a phantom class on the wrong day.
+         A make-up class with its own occurrence on that day is respected. */
+      if (classId && classroom && classDate && weekdayOf(classDate) !== classroom.weekday) {
+        const sameDay = existingOccurrences.find(
+          (occ) =>
+            occ.class_id === classId &&
+            occ.date === classDate &&
+            occ.platform_report_id !== report.id
+        );
+        if (!sameDay) {
+          const previous = existingOccurrences
+            .filter(
+              (occ) =>
+                occ.class_id === classId &&
+                occ.date < classDate &&
+                occ.date >= addDaysIso(classDate, -7) &&
+                (occ.status === 'unplanned' ||
+                  occ.status === 'planned' ||
+                  (occ.status === 'no_students' &&
+                    (!occ.platform_report_id || occ.platform_report_id === report.id)))
+            )
+            .sort((a, b) => b.date.localeCompare(a.date))[0];
+          if (previous) {
+            classDate = previous.date;
+            startAt = previous.start_at;
+            endAt = previous.end_at;
+          }
+        }
+      }
+      return { ...row, class_id: classId, class_date: classDate, start_at: startAt, end_at: endAt };
     }
   );
   await adminUpsert('pp_reports', reportRows, 'id');
@@ -155,6 +204,21 @@ async function runSync(request: NextRequest) {
       const classroom = row.class_id ? classById.get(row.class_id) : null;
       const start = row.start_at ?? localIso(row.class_date, classroom?.start_time ?? '00:00');
       const end = row.end_at ?? localIso(row.class_date, classroom?.end_time ?? '00:00');
+      const existingOcc = existingOccurrences.find(
+        (occ) => occ.class_id === row.class_id && occ.date === row.class_date
+      );
+      let notes: string | undefined;
+      if (!existingOcc || !existingOcc.content_id) {
+        let parsed: Record<string, unknown> = {};
+        try {
+          parsed = existingOcc?.notes ? (JSON.parse(existingOcc.notes) as Record<string, unknown>) : {};
+        } catch {
+          parsed = {};
+        }
+        parsed.platformTitle = reportTitle(row.class_info);
+        parsed.platformInfo = row.class_info;
+        notes = JSON.stringify(parsed);
+      }
       return {
         class_id: row.class_id,
         date: row.class_date,
@@ -162,6 +226,7 @@ async function runSync(request: NextRequest) {
         end_at: end,
         status: reportStatus(row.class_info),
         platform_report_id: row.id,
+        ...(notes ? { notes } : {}),
       };
     });
 

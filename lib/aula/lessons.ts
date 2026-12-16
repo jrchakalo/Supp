@@ -37,6 +37,14 @@ type OccurrenceRow = {
   session_code: string | null;
   started_at: string | null;
   ended_at: string | null;
+  platform_report_id: string | null;
+  notes: string | null;
+};
+
+type ReportRow = {
+  id: string;
+  class_date: string;
+  class_info: string;
 };
 
 type ContentRow = {
@@ -110,15 +118,33 @@ function localHm(iso: string): string {
   return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
+/** "Projeto 6 ; Aula 2 - Os alunos..." -> "Projeto 6 ; Aula 2" */
+function reportTitle(classInfo: string): string {
+  const match = classInfo.match(/^(.{1,80}?)(?:\s[-–—:]\s|$)/);
+  return (match?.[1] ?? classInfo).trim().slice(0, 80);
+}
+
+function platformNotes(raw: string | null): { platformTitle?: string; platformInfo?: string } | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as { platformTitle?: unknown; platformInfo?: unknown };
+    const platformTitle = typeof parsed.platformTitle === 'string' ? parsed.platformTitle : undefined;
+    const platformInfo = typeof parsed.platformInfo === 'string' ? parsed.platformInfo : undefined;
+    return platformTitle || platformInfo ? { platformTitle, platformInfo } : null;
+  } catch {
+    return null;
+  }
+}
+
 function formatTurma(occurrence: OccurrenceRow, classroom?: ClassRow): string {
   if (!classroom) return `Avulsa · ${localHm(occurrence.start_at)}–${localHm(occurrence.end_at)}`;
   return `${classroom.short_code} · ${WEEKDAYS[classroom.weekday] ?? ''} ${classroom.start_time.slice(0, 5)}–${classroom.end_time.slice(0, 5)}`;
 }
 
 async function fetchV2Lessons(): Promise<Lesson[]> {
-  const [occurrences, contents, classes, overrides, removed] = await Promise.all([
+  const [occurrences, contents, classes, overrides, removed, reports] = await Promise.all([
     supabaseGet<OccurrenceRow>(
-      'pp_occurrences?select=id,class_id,content_id,date,start_at,end_at,status,snapshot,content_version,session_code,started_at,ended_at&order=date.asc'
+      'pp_occurrences?select=id,class_id,content_id,date,start_at,end_at,status,snapshot,content_version,session_code,started_at,ended_at,platform_report_id,notes&order=date.asc'
     ),
     supabaseGet<ContentRow>(
       'pp_content?select=id,title,total_min,deck_id,segments&status=eq.published'
@@ -128,12 +154,14 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
       'pp_overrides?select=content_id,scope,scope_id,patch&slide_key=eq.__segments__&suppressed=eq.false&limit=1000'
     ),
     fetchRemovedOccurrenceIds(),
+    supabaseGet<ReportRow>('pp_reports?select=id,class_date,class_info&limit=2000'),
   ]);
 
   if (occurrences.length === 0 || contents.length === 0) return [];
 
   const contentById = new Map(contents.map((row) => [row.id, row]));
   const classById = new Map(classes.map((row) => [row.id, row]));
+  const reportById = new Map(reports.map((row) => [row.id, row]));
   const classOverride = new Map<string, OverrideRow>();
   const occurrenceOverride = new Map<string, OverrideRow>();
   for (const row of overrides) {
@@ -148,9 +176,13 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
   const lessons: Lesson[] = [];
   for (const occurrence of occurrences) {
     if (removed.has(occurrence.id)) continue;
-    if (!Array.isArray(occurrence.snapshot) && !occurrence.content_id) continue;
     const content = occurrence.content_id ? contentById.get(occurrence.content_id) : undefined;
-    if (!content && !Array.isArray(occurrence.snapshot)) continue;
+    const frozenSegments = Array.isArray(occurrence.snapshot) ? occurrence.snapshot : null;
+    const report = occurrence.platform_report_id
+      ? reportById.get(occurrence.platform_report_id)
+      : undefined;
+    const notes = platformNotes(occurrence.notes);
+    if (!frozenSegments && !content && !report && !notes?.platformTitle) continue;
     const classroom = occurrence.class_id ? classById.get(occurrence.class_id) : undefined;
     if (
       (occurrence.status === 'planned' || occurrence.status === 'unplanned') &&
@@ -165,7 +197,26 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
     ) {
       continue;
     }
-    const frozenSegments = Array.isArray(occurrence.snapshot) ? occurrence.snapshot : null;
+    const platformInfo = report?.class_info ?? notes?.platformInfo ?? '';
+    const syntheticSegments: Segment[] | null =
+      !frozenSegments && !content && (report || notes?.platformTitle)
+        ? [
+            {
+              id: 'registro',
+              label: 'Aula registrada na plataforma',
+              minutes: lessonMinutes(occurrence.start_at, occurrence.end_at),
+              talk: [],
+              do: [],
+              slides: [
+                {
+                  kind: 'cover',
+                  title: 'Aula registrada na plataforma',
+                  subtitle: platformInfo.slice(0, 220),
+                },
+              ],
+            },
+          ]
+        : null;
     const override = frozenSegments
       ? undefined
       : occurrenceOverride.get(`${occurrence.content_id}:${occurrence.id}`) ??
@@ -178,7 +229,7 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
     const patch = override?.patch;
     const segments = resolveSegments({
       snapshot: frozenSegments,
-      content: content?.segments ?? [],
+      content: content?.segments ?? syntheticSegments ?? [],
       classOverride: classPatch,
       occurrenceOverride: patch,
     });
@@ -194,7 +245,13 @@ async function fetchV2Lessons(): Promise<Lesson[]> {
       sessionCode: occurrence.session_code,
       classCode: classroom?.short_code ?? null,
       deckId: content?.deck_id ?? '',
-      title: resolveTitle(content?.title ?? 'Aula arquivada', patch, classPatch),
+      title: resolveTitle(
+        content?.title ??
+          (report ? reportTitle(report.class_info) : notes?.platformTitle) ??
+          'Aula arquivada',
+        patch,
+        classPatch
+      ),
       turma: formatTurma(occurrence, classroom),
       date: occurrence.date,
       totalMin: resolveTotalMin(contentTotal, patch, classPatch),
