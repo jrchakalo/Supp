@@ -470,6 +470,8 @@ export default function AulaPage() {
   const [removing, setRemoving] = useState(false);
   const [removeError, setRemoveError] = useState('');
   const openedFromQueryRef = useRef(false);
+  /** Occurrence clicked while the lesson list was still loading. */
+  const pendingOpenRef = useRef<string | null>(null);
   const [sessionCode, setSessionCode] = useState('');
   const [tvUrl, setTvUrl] = useState('');
   const [beatIndex, setBeatIndex] = useState(0);
@@ -1374,6 +1376,24 @@ export default function AulaPage() {
     url.searchParams.delete('aula');
     window.history.replaceState(null, '', `${url.pathname}${url.search}`);
   }, [lessons, startLesson]);
+
+  /* Resolve an agenda click that arrived before `/api/aula/lessons` finished. */
+  useEffect(() => {
+    const occurrenceId = pendingOpenRef.current;
+    if (!occurrenceId || !lessons || lessonsLoading) return;
+    const lesson = lessons.find(
+      (candidate) => (candidate.occurrenceId ?? candidate.id) === occurrenceId
+    );
+    pendingOpenRef.current = null;
+    if (lesson) {
+      startLesson(lesson);
+      return;
+    }
+    if (lessons.length > 0) {
+      setAgendaNotice('Não foi possível abrir esta aula. Tente atualizar.');
+      window.setTimeout(() => setAgendaNotice(''), 4500);
+    }
+  }, [lessons, lessonsLoading, startLesson]);
 
   /** Leaves the welcome screen and broadcasts beat 0. */
   const startLive = useCallback(() => {
@@ -3308,10 +3328,22 @@ export default function AulaPage() {
     };
 
     const planLesson = (occurrence: AgendaOccurrence) => {
+      if (occurrence.content_id) {
+        if (lessons === null || lessonsLoading) {
+          pendingOpenRef.current = occurrence.id;
+          showAgendaNotice('Carregando a aula…');
+          return;
+        }
+        if ((lessons ?? []).some((lesson) => (lesson.occurrenceId ?? lesson.id) === occurrence.id)) {
+          openOccurrence(occurrence.id);
+          return;
+        }
+        showAgendaNotice('Não foi possível abrir esta aula. Tente atualizar.');
+        return;
+      }
       const params = new URLSearchParams();
       if (occurrence.class_id) params.set('turma', occurrence.class_id);
       params.set('data', occurrence.date);
-      if (occurrence.content_id) params.set('content', occurrence.content_id);
       window.location.href = `/professor/biblioteca?${params.toString()}`;
     };
 
@@ -3324,11 +3356,20 @@ export default function AulaPage() {
         return;
       }
       const occurrence = (agenda?.occurrences ?? []).find((row) => row.id === occurrenceId);
-      if (occurrence) {
-        planLesson(occurrence);
+      if (!occurrence) {
+        showAgendaNotice('Essa aula ainda não tem conteúdo planejado.');
         return;
       }
-      showAgendaNotice('Essa aula ainda não tem conteúdo planejado.');
+      if (occurrence.content_id) {
+        if (lessons === null || lessonsLoading) {
+          pendingOpenRef.current = occurrenceId;
+          showAgendaNotice('Carregando a aula…');
+          return;
+        }
+        showAgendaNotice('Não foi possível abrir esta aula. Tente atualizar.');
+        return;
+      }
+      planLesson(occurrence);
     };
 
     const renderLessonGroup = (group: { date: string; items: Lesson[] }) => {
