@@ -1,5 +1,5 @@
 import type { Segment } from '@/lib/passaporte-lessons';
-import { isRemovedOccurrence } from '@/lib/agenda/removed';
+import { fetchRemovedOccurrenceIds } from '@/lib/agenda/removed';
 
 export type EditorContent = {
   id: string;
@@ -69,19 +69,20 @@ async function select<T>(path: string): Promise<T[]> {
 }
 
 export async function fetchEditorData(contentId: string): Promise<EditorData | null> {
-  const [contents, occurrences, classes] = await Promise.all([
+  const [contents, occurrences, classes, removed] = await Promise.all([
     select<EditorContent>(
       `pp_content?select=id,title,discipline,track,unit_no,lesson_no,total_min,deck_id,segments,version&id=eq.${encodeURIComponent(contentId)}&limit=1`
     ),
     select<EditorOccurrence>(
-      `pp_occurrences?select=id,class_id,date,start_at,end_at,status,content_id,snapshot,notes&content_id=eq.${encodeURIComponent(contentId)}&order=date.asc&limit=200`
+      `pp_occurrences?select=id,class_id,date,start_at,end_at,status,content_id,snapshot&content_id=eq.${encodeURIComponent(contentId)}&order=date.asc&limit=200`
     ),
     select<EditorClass>('pp_classes?select=id,short_code,name,weekday&limit=200'),
+    fetchRemovedOccurrenceIds(),
   ]);
   if (!contents[0]) return null;
   return {
     content: contents[0],
-    occurrences: occurrences.filter((row) => !isRemovedOccurrence(row.notes)),
+    occurrences: occurrences.filter((row) => !removed.has(row.id)),
     classes,
   };
 }
